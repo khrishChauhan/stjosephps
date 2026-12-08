@@ -120,11 +120,6 @@
       padding-left: clamp(1.25rem, 5vw, 4.5rem);
       padding-right: clamp(1.25rem, 5vw, 4.5rem);
     }
-    @media (min-width: 1280px) {
-      .editorial-container {
-        padding-right: clamp(5.25rem, 6.5vw, 6.5rem);
-      }
-    }
     .section-pad {
       padding-top: clamp(3.5rem, 6vw, 5.5rem);
       padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
@@ -815,31 +810,31 @@
 <!-- ═══════════════════════════════════════════════════════════════
      RIGHT-EDGE SCROLL-SPY BOOKMARK RIBBON (XL+ DESKTOP)
 ═══════════════════════════════════════════════════════════════ -->
-<aside id="scroll-bookmark" class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 items-center gap-2.5 select-none" aria-label="Page section indicator">
-  <!-- Section Tick Marks + Labels -->
+<aside id="scroll-bookmark" class="hidden xl:flex group/bookmark fixed right-2.5 top-1/2 -translate-y-1/2 z-40 items-center gap-2 select-none" aria-label="Page section indicator">
+  <!-- Section Tick Marks + Hover Labels -->
   <nav class="flex flex-col items-end gap-5 text-[10px] font-semibold uppercase tracking-[0.14em]">
     <a href="#home" data-spy-target="home" class="spy-tick group flex items-center gap-2 text-primary transition-colors">
-      <span class="spy-label opacity-100 transition-opacity duration-300">Home</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Home</span>
       <span class="spy-line w-5 h-[2px] bg-primary transition-all duration-300"></span>
     </a>
     <a href="#about" data-spy-target="about" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">About</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">About</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
     <a href="#admission" data-spy-target="admission" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Highlights</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Highlights</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
     <a href="#leadership" data-spy-target="leadership" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leadership</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Leadership</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
     <a href="#gallery" data-spy-target="gallery" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Showcase</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Showcase</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
     <a href="#contact" data-spy-target="contact" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Contact</span>
+      <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Contact</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
   </nav>
@@ -1850,8 +1845,8 @@
       const labelEl = tick.querySelector('.spy-label');
       const lineEl  = tick.querySelector('.spy-line');
       if (labelEl) {
-        labelEl.classList.toggle('opacity-100', isMatch);
-        labelEl.classList.toggle('opacity-0', !isMatch);
+        labelEl.classList.toggle('text-primary', isMatch);
+        labelEl.classList.toggle('border-primary/40', isMatch);
       }
       if (lineEl) {
         lineEl.classList.toggle('w-5', isMatch);
