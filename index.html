@@ -684,205 +684,168 @@
 
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 4 — CINEMATIC INTERACTIVE HERO EXPERIENCE
+     SECTION 2 — EDITORIAL 2-COLUMN SPLIT HERO (--color-sand #f4ede1)
 ═══════════════════════════════════════════════════════════════ -->
-<section id="hero-section" class="relative min-h-[90vh] lg:min-h-[94vh] flex items-center overflow-hidden bg-slate-950 pb-20 pt-8">
+<section id="hero-section" class="surface-sand relative min-h-[38rem] lg:h-[100svh] lg:max-h-[56rem] pt-24 lg:pt-28 pb-12 lg:pb-14 flex items-center overflow-hidden border-b border-border">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-  <!-- Background Slides with Ken Burns zoom -->
-  <div id="hero-slides" class="absolute inset-0 w-full h-full">
+      <!-- Left Column (~45% Editorial Text Stack) -->
+      <div class="lg:col-span-5">
+        <p class="eyebrow hero-fade mb-5" style="--delay: 80ms;">
+          ADMISSIONS OPEN 2026-27 · PRE-NURSERY TO XII
+        </p>
 
-    <!-- Slide 1 — Sports & Athletics Drill -->
-    <div class="hero-slide active">
-      <img src="assets/images/school/hero-sports-drill.jpg"
-           alt="St. Joseph Public School students in house uniforms participating in morning physical drill and sports on campus ground"
-           loading="eager"
-           fetchpriority="high"
-           class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center bg-slate-900" />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 sm:from-slate-950/90 via-slate-950/65 sm:via-slate-950/75 to-slate-900/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
-    </div>
+        <h1 class="display-xl text-ink">
+          <span class="hero-line-mask"><span class="hero-line" style="--delay: 140ms;">Empowering</span></span>
+          <span class="hero-line-mask"><span class="hero-line text-primary" style="--delay: 260ms;">Tomorrow's Leaders</span></span>
+          <span class="hero-line-mask"><span class="hero-line" style="--delay: 380ms;">Through Knowledge &amp; Character</span></span>
+        </h1>
 
-    <!-- Slide 2 — Dr. Kalam Academic Block & Campus Architecture -->
-    <div class="hero-slide">
-      <img src="assets/images/school/hero-kalam-block.jpg"
-           alt="Dr. Kalam Academic Block at St. Joseph Public School campus with lush lawns and institutional flags"
-           loading="lazy"
-           class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center bg-slate-900" />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 sm:from-slate-950/90 via-slate-950/65 sm:via-slate-950/75 to-slate-900/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
-    </div>
+        <p class="lede text-ink-muted hero-fade mt-5 max-w-xl" style="--delay: 460ms;">
+          Affiliated with CBSE, New Delhi. Guided by our founding motto: <span class="text-ink font-medium italic">"Everyday Towards Progress"</span> — fostering intellectual curiosity and athletic excellence in Begusarai since 2002.
+        </p>
 
-    <!-- Slide 3 — Interactive Smart Classrooms & High-Tech Auditorium -->
-    <div class="hero-slide">
-      <img src="assets/images/school/hero-smart-auditorium.jpg"
-           alt="Interactive learning session in the modern audio-visual smart auditorium at St. Joseph Public School"
-           loading="lazy"
-           class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center bg-slate-900" />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 sm:from-slate-950/90 via-slate-950/65 sm:via-slate-950/75 to-slate-900/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
-    </div>
+        <!-- Dual Editorial CTAs (48px height, 4px radius) -->
+        <div class="flex flex-wrap items-center gap-3.5 mt-7 hero-fade" style="--delay: 560ms;">
+          <a href="#admission" class="btn-editorial btn-editorial-primary">
+            <span>Begin Admission Process</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" onclick="openVideoModal('Campus Tour & Academic Life — St. Joseph Public School')" class="btn-editorial btn-editorial-outline">
+            <span>Explore Campus Life / Film</span>
+          </button>
+        </div>
 
-    <!-- Slide 4 — Ceremonial March Past & Campus Discipline -->
-    <div class="hero-slide">
-      <img src="assets/images/school/hero-march-past.jpg"
-           alt="Ceremonial March Past parade by St. Joseph Public School students carrying the school flag"
-           loading="lazy"
-           class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center bg-slate-900" />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 sm:from-slate-950/90 via-slate-950/65 sm:via-slate-950/75 to-slate-900/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40"></div>
-    </div>
-
-  </div>
-
-  <!-- Hero Content Container -->
-  <div class="relative z-10 max-w-screen-xl mx-auto px-5 sm:px-6 py-14 sm:py-16 md:py-20 w-full">
-    <div class="max-w-2xl lg:max-w-3xl">
-
-      <!-- Eyebrow Pill -->
-      <div class="inline-flex items-center gap-2 backdrop-blur-md bg-white/10 border border-white/20 text-white/95 text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-5 sm:mb-6 shadow-sm max-w-full">
-        <span class="relative flex h-2 w-2 flex-shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-crimson-500"></span>
-        </span>
-        <span class="tracking-wide">★ ADMISSIONS OPEN 2026-27 · PRE-NURSERY TO XII</span>
+        <!-- Hairline Rule + 3 Institutional Metadata Bullets -->
+        <ul class="mt-8 pt-5 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted hero-fade" style="--delay: 640ms;">
+          <li class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span>Affiliated to C.B.S.E., New Delhi</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span>Affiliation No: 330225</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span>Managed by Kali Charan Singh Memorial Educational Trust</span>
+          </li>
+        </ul>
       </div>
 
-      <!-- Main Headline -->
-      <h2 class="font-headline text-3xl sm:text-5xl lg:text-[62px] font-extrabold text-white leading-[1.15] sm:leading-[1.1] tracking-tight mb-4 sm:mb-5 drop-shadow-md">
-        Empowering Tomorrow's <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson-400 via-rose-300 to-amber-300">Leaders</span> Through Knowledge &amp; Character
-      </h2>
+      <!-- Right Column (~55% Clean Photo Container, 8px Radius) -->
+      <div class="lg:col-span-7 hero-fade" style="--delay: 220ms;">
+        <div class="relative aspect-[4/3] lg:aspect-[16/11] w-full rounded-md overflow-hidden bg-sand-deep border border-border">
 
-      <!-- Subtitle -->
-      <p class="text-slate-200 text-sm sm:text-base lg:text-lg font-normal leading-relaxed mb-6 sm:mb-8 max-w-2xl drop-shadow-sm">
-        Affiliated with CBSE, New Delhi. Guided by our founding motto: <span class="text-white font-medium italic">"Everyday Towards Progress"</span> — fostering intellectual curiosity and athletic excellence in Begusarai since 2002.
-      </p>
+          <!-- 4 Campus Photo Slides -->
+          <div id="hero-slides" class="absolute inset-0 w-full h-full">
+            <!-- Slide 1 — Sports & Athletics Drill -->
+            <div class="hero-slide active">
+              <img src="assets/images/school/hero-sports-drill.jpg"
+                   alt="St. Joseph Public School students in house uniforms participating in morning physical drill and sports on campus ground"
+                   loading="eager"
+                   fetchpriority="high"
+                   class="hero-image bg-sand-deep" />
+            </div>
 
-      <!-- Action CTAs -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-        <a href="#admission" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-700 hover:to-crimson-800 text-white font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-xl shadow-lg hover:shadow-crimson-600/40 hover:scale-[1.02] transition-all text-center">
-          <span>Begin Admission Process</span>
-          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
+            <!-- Slide 2 — Dr. Kalam Academic Block & Campus Architecture -->
+            <div class="hero-slide">
+              <img src="assets/images/school/hero-kalam-block.jpg"
+                   alt="Dr. Kalam Academic Block at St. Joseph Public School campus with lush lawns and institutional flags"
+                   loading="lazy"
+                   class="hero-image bg-sand-deep" />
+            </div>
 
-        <button onclick="openVideoModal('Campus Tour &amp; Academic Life — St. Joseph Public School')" class="inline-flex items-center justify-center gap-2.5 backdrop-blur-md bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3.5 rounded-xl border border-white/25 transition-all group text-center">
-          <span class="w-6 h-6 rounded-full bg-crimson-600/90 flex items-center justify-center text-white group-hover:scale-110 transition-transform flex-shrink-0">
-            <svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span>Explore Campus Life / Film</span>
-        </button>
+            <!-- Slide 3 — Interactive Smart Classrooms & High-Tech Auditorium -->
+            <div class="hero-slide">
+              <img src="assets/images/school/hero-smart-auditorium.jpg"
+                   alt="Interactive learning session in the modern audio-visual smart auditorium at St. Joseph Public School"
+                   loading="lazy"
+                   class="hero-image bg-sand-deep" />
+            </div>
+
+            <!-- Slide 4 — Ceremonial March Past & Campus Discipline -->
+            <div class="hero-slide">
+              <img src="assets/images/school/hero-march-past.jpg"
+                   alt="Ceremonial March Past parade by St. Joseph Public School students carrying the school flag"
+                   loading="lazy"
+                   class="hero-image bg-sand-deep" />
+            </div>
+          </div>
+
+          <!-- Subtle Bottom Scrim for Carousel Controls Legibility -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-scrim/55 via-scrim/20 to-transparent"></div>
+
+          <!-- Carousel Controls Overlay -->
+          <div class="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 z-10 flex items-center justify-between gap-4">
+            <!-- Bottom-Left Pill Progress Indicators -->
+            <div class="flex items-center gap-2" role="tablist" aria-label="Hero slide progress">
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(0)" aria-label="Show slide 1"><span class="block h-full bg-white rounded-full transition-all" style="width: 100%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(1)" aria-label="Show slide 2"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(2)" aria-label="Show slide 3"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(3)" aria-label="Show slide 4"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
+            </div>
+
+            <!-- Bottom-Right 44px Circular White Controls -->
+            <div class="flex items-center gap-2">
+              <button id="prev-slide" type="button" class="w-11 h-11 rounded-full bg-background/95 hover:bg-background text-ink border border-border flex items-center justify-center transition-colors shadow-sm" aria-label="Previous slide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+              </button>
+              <button id="next-slide" type="button" class="w-11 h-11 rounded-full bg-background/95 hover:bg-background text-ink border border-border flex items-center justify-center transition-colors shadow-sm" aria-label="Next slide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+              </button>
+              <button id="pause-btn" type="button" class="w-11 h-11 rounded-full bg-background/95 hover:bg-background text-primary border border-border flex items-center justify-center transition-colors shadow-sm" aria-label="Pause carousel">
+                <svg id="pause-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5"/></svg>
+                <svg id="play-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </div>
   </div>
-
-  <!-- Floating Trust Badge (Desktop Only) -->
-  <div class="desktop-only absolute right-8 lg:right-16 top-1/3 z-20 float-badge">
-    <div class="backdrop-blur-xl bg-slate-900/50 border border-white/20 rounded-2xl p-5 shadow-2xl text-left max-w-xs">
-      <div class="flex items-center gap-1 text-amber-400 text-sm mb-1.5">
-        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        <span class="text-white/80 text-xs font-semibold ml-1.5">5.0 Star Rating</span>
-      </div>
-      <div class="text-white font-bold text-sm tracking-tight">Trusted by 2,000+ Begusarai Families</div>
-      <div class="text-slate-300 text-xs mt-1">Excellence in CBSE Board Academics &amp; Holistic Character</div>
-    </div>
-  </div>
-
-  <!-- Scroll Down Indicator (Center Bottom - Desktop only) -->
-  <div class="hidden md:flex absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-20 text-center flex-col items-center pointer-events-none">
-    <div class="w-6 h-10 rounded-full border-2 border-white/40 flex items-start justify-center p-1.5 backdrop-blur-xs">
-      <div class="w-1.5 h-2.5 bg-crimson-500 rounded-full scroll-wheel"></div>
-    </div>
-    <span class="text-white/60 text-[10px] font-semibold tracking-widest uppercase mt-2">Scroll to explore campus</span>
-  </div>
-
-  <!-- Slide Navigation Controls (Desktop Floating side arrows) -->
-  <button id="prev-slide" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 backdrop-blur-md bg-white/10 hover:bg-white/25 border border-white/20 rounded-full items-center justify-center text-white shadow-lg transition-all hover:scale-105" aria-label="Previous slide">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-  </button>
-  <button id="next-slide" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 backdrop-blur-md bg-white/10 hover:bg-white/25 border border-white/20 rounded-full items-center justify-center text-white shadow-lg transition-all hover:scale-105" aria-label="Next slide">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-  </button>
-
-  <!-- Segmented Progress Bar & Controls at Bottom -->
-  <div class="absolute bottom-5 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-6 z-20 flex items-center justify-between">
-    <!-- Progress Bars -->
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <div class="slide-progress-bar w-10 sm:w-20 h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(0)"><div class="h-full bg-crimson-500 rounded-full transition-all" style="width: 100%"></div></div>
-      <div class="slide-progress-bar w-10 sm:w-20 h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(1)"><div class="h-full bg-crimson-500 rounded-full transition-all" style="width: 0%"></div></div>
-      <div class="slide-progress-bar w-10 sm:w-20 h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(2)"><div class="h-full bg-crimson-500 rounded-full transition-all" style="width: 0%"></div></div>
-      <div class="slide-progress-bar w-10 sm:w-20 h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(3)"><div class="h-full bg-crimson-500 rounded-full transition-all" style="width: 0%"></div></div>
-    </div>
-    <!-- Slide Controls: Mobile prev/next & Pause button -->
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <button id="mobile-prev-slide" class="md:hidden w-8 h-8 backdrop-blur-md bg-white/15 active:bg-white/30 border border-white/20 rounded-full flex items-center justify-center text-white transition-all" aria-label="Previous slide">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-      </button>
-      <button id="mobile-next-slide" class="md:hidden w-8 h-8 backdrop-blur-md bg-white/15 active:bg-white/30 border border-white/20 rounded-full flex items-center justify-center text-white transition-all" aria-label="Next slide">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <button id="pause-btn" class="w-8 h-8 sm:w-9 sm:h-9 backdrop-blur-md bg-white/10 hover:bg-white/20 border border-white/20 rounded-full flex items-center justify-center text-white transition-all" aria-label="Pause carousel">
-        <svg id="pause-icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        <svg id="play-icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-  </div>
-
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     FLOATING BENTO STATS BAR (HERO OVERLAP)
+     RIGHT-EDGE SCROLL-SPY BOOKMARK RIBBON (XL+ DESKTOP)
 ═══════════════════════════════════════════════════════════════ -->
-<div class="relative z-30 -mt-12 sm:-mt-16 max-w-6xl mx-auto px-6 mb-8 reveal-on-scroll">
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-    <!-- Card 1 -->
-    <div class="glass-stat-card rounded-2xl p-5 sm:p-6 text-left relative overflow-hidden group">
-      <div class="flex items-center justify-between mb-2">
-        <span class="w-10 h-10 rounded-xl bg-crimson-50 text-crimson-600 flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform">
-          🏛
-        </span>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-crimson-600 bg-crimson-50 px-2 py-0.5 rounded-full">Foundation</span>
-      </div>
-      <div class="font-headline text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight stat-counter" data-target="2002">2002</div>
-      <div class="text-slate-600 text-xs sm:text-sm font-medium mt-1">24+ Years of Educational Legacy</div>
-    </div>
+<aside id="scroll-bookmark" class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 items-center gap-2.5 select-none" aria-label="Page section indicator">
+  <!-- Section Tick Marks + Labels -->
+  <nav class="flex flex-col items-end gap-5 text-[10px] font-semibold uppercase tracking-[0.14em]">
+    <a href="#home" data-spy-target="home" class="spy-tick group flex items-center gap-2 text-primary transition-colors">
+      <span class="spy-label opacity-100 transition-opacity duration-300">Home</span>
+      <span class="spy-line w-5 h-[2px] bg-primary transition-all duration-300"></span>
+    </a>
+    <a href="#about" data-spy-target="about" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">About</span>
+      <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
+    </a>
+    <a href="#admission" data-spy-target="admission" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Highlights</span>
+      <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
+    </a>
+    <a href="#leadership" data-spy-target="leadership" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leadership</span>
+      <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
+    </a>
+    <a href="#gallery" data-spy-target="gallery" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Showcase</span>
+      <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
+    </a>
+    <a href="#contact" data-spy-target="contact" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity duration-300">Contact</span>
+      <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
+    </a>
+  </nav>
 
-    <!-- Card 2 -->
-    <div class="glass-stat-card rounded-2xl p-5 sm:p-6 text-left relative overflow-hidden group">
-      <div class="flex items-center justify-between mb-2">
-        <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform">
-          🏆
-        </span>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Excellence</span>
-      </div>
-      <div class="font-headline text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight"><span class="stat-counter" data-target="100">100</span>%</div>
-      <div class="text-slate-600 text-xs sm:text-sm font-medium mt-1">CBSE Board Pass &amp; Merit Record</div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="glass-stat-card rounded-2xl p-5 sm:p-6 text-left relative overflow-hidden group">
-      <div class="flex items-center justify-between mb-2">
-        <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform">
-          👨‍🏫
-        </span>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Attention</span>
-      </div>
-      <div class="font-headline text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">1:15</div>
-      <div class="text-slate-600 text-xs sm:text-sm font-medium mt-1">Teacher-to-Student Mentorship Ratio</div>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="glass-stat-card rounded-2xl p-5 sm:p-6 text-left relative overflow-hidden group">
-      <div class="flex items-center justify-between mb-2">
-        <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform">
-          🥇
-        </span>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">Sports &amp; Arts</span>
-      </div>
-      <div class="font-headline text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight"><span class="stat-counter" data-target="30">30</span>+</div>
-      <div class="text-slate-600 text-xs sm:text-sm font-medium mt-1">Co-Curricular &amp; Sports Championships</div>
-    </div>
+  <!-- Vertical Hairline Spine + Animated 10px Burgundy Ribbon -->
+  <div class="relative w-[10px] h-52 bg-border/60 rounded-b-sm overflow-hidden flex justify-center">
+    <div id="bookmark-ribbon-fill" class="w-[10px] bg-primary-light transition-all duration-150 ease-out" style="height: 16%; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%);"></div>
   </div>
-</div>
+</aside>
 
 <!-- ═══════════════════════════════════════════════════════════════
      SECTION 5 — WELCOME & PHILOSOPHY
