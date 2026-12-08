@@ -397,17 +397,14 @@
     .plate-reveal {
       position: relative;
       overflow: hidden;
-      clip-path: inset(0 0 100% 0);
-      transition: clip-path 1.4s var(--ease-out-expo) var(--delay, 0ms);
     }
     .plate-reveal img {
+      clip-path: inset(0 0 100% 0);
       transform: scale(1.12);
-      transition: transform 1.4s var(--ease-out-expo) var(--delay, 0ms);
-    }
-    .plate-reveal.in-view {
-      clip-path: inset(0 0 0% 0);
+      transition: clip-path 1.4s var(--ease-out-expo) var(--delay, 0ms), transform 1.4s var(--ease-out-expo) var(--delay, 0ms);
     }
     .plate-reveal.in-view img {
+      clip-path: inset(0 0 0% 0);
       transform: scale(1);
     }
 
@@ -1782,24 +1779,42 @@
     });
   }
 
-  const editorialTargets = document.querySelectorAll('.reveal, .plate-reveal, .draw-x, .draw-y');
+  const editorialTargets = Array.from(document.querySelectorAll('.reveal, .plate-reveal, .draw-x, .draw-y'));
+  function revealElement(el) {
+    if (!el || el.classList.contains('in-view')) return;
+    el.classList.add('in-view');
+    if (el.id === 'stats-strip' || el.querySelector('.stat-counter')) {
+      animateCounters();
+    }
+  }
+
+  function checkVisibleEditorialTargets() {
+    const triggerBottom = window.innerHeight * 0.96;
+    editorialTargets.forEach(el => {
+      if (el.classList.contains('in-view')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerBottom && rect.bottom >= 0) {
+        revealElement(el);
+      }
+    });
+  }
+
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    editorialTargets.forEach(el => el.classList.add('in-view'));
+    editorialTargets.forEach(revealElement);
     animateCounters();
   } else {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          if (entry.target.id === 'stats-strip' || entry.target.querySelector('.stat-counter')) {
-            animateCounters();
-          }
+          revealElement(entry.target);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
 
     editorialTargets.forEach(el => revealObserver.observe(el));
+    window.addEventListener('scroll', checkVisibleEditorialTargets, { passive: true });
+    checkVisibleEditorialTargets();
   }
 
   // ── 5. Right-Edge Scroll-Spy Bookmark Ribbon & Nav Active State ─
