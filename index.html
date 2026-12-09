@@ -7,7 +7,7 @@
   <meta name="description" content="St. Joseph Public School, Begusarai — Affiliated to C.B.S.E., New Delhi, Upto +2 Level. Managed by Kali Charan Singh Memorial Educational Trust." />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%237a1730'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='18' font-weight='800' letter-spacing='1'%3ESJPS%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23123A91'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='18' font-weight='800' letter-spacing='1'%3ESJPS%3C/text%3E%3C/svg%3E" />
 
   <!-- Fonts: Bricolage Grotesque & Schibsted Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,31 +26,36 @@
           },
           colors: {
             primary: {
-              DEFAULT: '#7a1730',
-              dark: '#561023',
-              deep: '#3d0a18',
-              light: '#9b3049',
-              tint: '#f6e9ec',
+              DEFAULT: '#123A91',
+              dark: '#0B245C',
+              deep: '#07173D',
+              light: '#1B4CB8',
+              tint: '#EEF3FC',
+            },
+            accent: {
+              DEFAULT: '#F20B1C',
+              dark: '#C90816',
+              tint: '#FDE8EA',
             },
             'on-primary': {
-              DEFAULT: '#ffffff',
-              muted: '#e8c7cf',
-              faint: '#c28f9c',
+              DEFAULT: '#FFFFFF',
+              muted: 'rgba(255, 255, 255, 0.80)',
+              faint: 'rgba(255, 255, 255, 0.52)',
             },
-            background: '#ffffff',
-            'surface-muted': '#f3ecea',
+            background: '#FFFFFF',
+            'surface-muted': '#F4F7FC',
             sand: {
-              DEFAULT: '#f4ede1',
-              deep: '#e9dfcd',
+              DEFAULT: '#F4F7FC',
+              deep: '#E8EEF8',
             },
             ink: {
-              DEFAULT: '#1c1417',
-              muted: '#66575b',
-              faint: '#76666a',
+              DEFAULT: '#0B1F4D',
+              muted: 'rgba(18, 58, 145, 0.72)',
+              faint: 'rgba(18, 58, 145, 0.56)',
             },
-            border: '#e7dcda',
-            margin: '#d9a9b5',
-            scrim: '#1a0409',
+            border: 'rgba(18, 58, 145, 0.14)',
+            margin: 'rgba(18, 58, 145, 0.25)',
+            scrim: '#0B1F4D',
           },
           borderRadius: {
             sm: '4px',
@@ -62,26 +67,29 @@
   </script>
 
   <style>
-    /* ── Cloth & Paper Design Tokens ── */
+    /* ── Official SJPS Tri-Color Design Tokens (#123A91 / #F20B1C / #FFFFFF) ── */
     :root {
-      --color-primary: #7a1730;
-      --color-primary-dark: #561023;
-      --color-primary-deep: #3d0a18;
-      --color-primary-light: #9b3049;
-      --color-primary-tint: #f6e9ec;
-      --color-on-primary: #ffffff;
-      --color-on-primary-muted: #e8c7cf;
-      --color-on-primary-faint: #c28f9c;
-      --color-background: #ffffff;
-      --color-surface-muted: #f3ecea;
-      --color-sand: #f4ede1;
-      --color-sand-deep: #e9dfcd;
-      --color-text: #1c1417;
-      --color-text-muted: #66575b;
-      --color-text-faint: #76666a;
-      --color-border: #e7dcda;
-      --color-margin: #d9a9b5;
-      --color-scrim: #1a0409;
+      --color-primary: #123A91;
+      --color-primary-dark: #0B245C;
+      --color-primary-deep: #07173D;
+      --color-primary-light: #1B4CB8;
+      --color-primary-tint: #EEF3FC;
+      --color-accent: #F20B1C;
+      --color-accent-dark: #C90816;
+      --color-accent-tint: #FDE8EA;
+      --color-on-primary: #FFFFFF;
+      --color-on-primary-muted: rgba(255, 255, 255, 0.80);
+      --color-on-primary-faint: rgba(255, 255, 255, 0.52);
+      --color-background: #FFFFFF;
+      --color-surface-muted: #F4F7FC;
+      --color-sand: #F4F7FC;
+      --color-sand-deep: #E8EEF8;
+      --color-text: #0B1F4D;
+      --color-text-muted: rgba(18, 58, 145, 0.72);
+      --color-text-faint: rgba(18, 58, 145, 0.56);
+      --color-border: rgba(18, 58, 145, 0.14);
+      --color-margin: rgba(18, 58, 145, 0.25);
+      --color-scrim: #0B1F4D;
 
       --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
       --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
@@ -176,7 +184,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      color: var(--color-primary);
+      color: var(--color-accent);
     }
     .eyebrow::before {
       content: '';
@@ -189,6 +197,10 @@
     .cloth .eyebrow,
     .cloth-deep .eyebrow {
       color: var(--color-on-primary-muted);
+    }
+    .cloth .eyebrow::before,
+    .cloth-deep .eyebrow::before {
+      background: var(--color-accent);
     }
 
     /* ── Buttons ── */
@@ -216,6 +228,15 @@
     .btn-editorial-primary:hover {
       background-color: var(--color-primary-dark);
       border-color: var(--color-primary-dark);
+    }
+    .btn-editorial-accent {
+      background-color: var(--color-accent);
+      color: var(--color-on-primary);
+      border: 1px solid var(--color-accent);
+    }
+    .btn-editorial-accent:hover {
+      background-color: var(--color-accent-dark);
+      border-color: var(--color-accent-dark);
     }
     .btn-editorial-outline {
       background-color: transparent;
@@ -282,7 +303,7 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background-color: var(--color-primary);
+      background-color: var(--color-accent);
       transform: scaleX(0);
       transform-origin: right center;
       transition: transform 420ms var(--ease-out-expo);
@@ -308,6 +329,9 @@
       color: var(--color-primary);
       padding-bottom: 2px;
       transition: color 300ms var(--ease-out-quart);
+    }
+    .ink-link:hover {
+      color: var(--color-accent);
     }
     .ink-link::after {
       content: '';
@@ -510,7 +534,7 @@
       <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-sm bg-primary flex items-center justify-center flex-shrink-0 border border-primary-dark/20 transition-transform duration-300 group-hover:scale-[1.03]">
         <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" aria-hidden="true">
           <path d="M24 5 L39 10.5 L39 25 C39 33.5 24 41.5 24 41.5 C24 41.5 9 33.5 9 25 L9 10.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.5"/>
-          <line x1="24" y1="14" x2="24" y2="23" stroke="#e8c7cf" stroke-width="1.3"/>
+          <line x1="24" y1="14" x2="24" y2="23" stroke="#F20B1C" stroke-width="1.3"/>
           <path d="M16 17.5 C19 16 22 17 24 18.5 C26 17 29 16 32 17.5 V24 C29 22.8 26 23.5 24 25 C22 23.5 19 22.8 16 24 Z" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
           <text x="24" y="34" text-anchor="middle" fill="#ffffff" font-family="Bricolage Grotesque, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">SJPS</text>
         </svg>
@@ -564,7 +588,7 @@
 
     <!-- Desktop Primary Action -->
     <div class="hidden lg:flex items-center flex-shrink-0">
-      <a href="#admission" class="btn-editorial btn-editorial-primary min-h-[2.5rem] px-4 text-sm">
+      <a href="#admission" class="btn-editorial btn-editorial-primary hover:bg-accent hover:border-accent min-h-[2.5rem] px-4 text-sm">
         <span>Online Admission</span>
         <span aria-hidden="true">→</span>
       </a>
@@ -585,18 +609,18 @@
 </header>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     FULL-SCREEN BURGUNDY MOBILE DRAWER (.cloth #7a1730)
+     FULL-SCREEN ROYAL NAVY MOBILE DRAWER (.cloth #123A91)
 ═══════════════════════════════════════════════════════════════ -->
 <div id="mobile-drawer" class="fixed inset-0 z-50 cloth opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col overflow-y-auto" aria-hidden="true">
 
   <!-- Drawer Top Header -->
   <div class="editorial-container h-[4.25rem] flex items-center justify-between border-b border-white/15 flex-shrink-0">
     <a href="#home" class="drawer-link flex items-center gap-3 min-w-0">
-      <div class="w-10 h-10 rounded-sm bg-on-primary text-primary flex items-center justify-center flex-shrink-0">
+      <div class="w-10 h-10 rounded-sm bg-on-primary text-primary flex items-center justify-center flex-shrink-0 ring-1 ring-accent/40">
         <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" aria-hidden="true">
-          <path d="M24 5 L39 10.5 L39 25 C39 33.5 24 41.5 24 41.5 C24 41.5 9 33.5 9 25 L9 10.5 Z" fill="none" stroke="#7a1730" stroke-width="1.5"/>
-          <path d="M16 17.5 C19 16 22 17 24 18.5 C26 17 29 16 32 17.5 V24 C29 22.8 26 23.5 24 25 C22 23.5 19 22.8 16 24 Z" fill="none" stroke="#7a1730" stroke-width="1.3" stroke-linejoin="round"/>
-          <text x="24" y="34" text-anchor="middle" fill="#7a1730" font-family="Bricolage Grotesque, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">SJPS</text>
+          <path d="M24 5 L39 10.5 L39 25 C39 33.5 24 41.5 24 41.5 C24 41.5 9 33.5 9 25 L9 10.5 Z" fill="none" stroke="#123A91" stroke-width="1.5"/>
+          <path d="M16 17.5 C19 16 22 17 24 18.5 C26 17 29 16 32 17.5 V24 C29 22.8 26 23.5 24 25 C22 23.5 19 22.8 16 24 Z" fill="none" stroke="#123A91" stroke-width="1.3" stroke-linejoin="round"/>
+          <text x="24" y="34" text-anchor="middle" fill="#123A91" font-family="Bricolage Grotesque, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">SJPS</text>
         </svg>
       </div>
       <div class="min-w-0">
@@ -682,7 +706,7 @@
 
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 2 — EDITORIAL 2-COLUMN SPLIT HERO (--color-sand #f4ede1)
+     SECTION 2 — EDITORIAL 2-COLUMN SPLIT HERO (--color-sand #F4F7FC)
 ═══════════════════════════════════════════════════════════════ -->
 <section id="hero-section" class="surface-sand relative min-h-[38rem] lg:min-h-[100svh] pt-24 sm:pt-28 lg:pt-36 pb-12 lg:pb-16 flex items-center overflow-hidden border-b border-border">
   <div class="editorial-container">
@@ -696,7 +720,7 @@
 
         <h1 class="display-xl text-ink">
           <span class="hero-line-mask"><span class="hero-line" style="--delay: 140ms;">Empowering</span></span>
-          <span class="hero-line-mask"><span class="hero-line text-primary" style="--delay: 260ms;">Tomorrow's Leaders</span></span>
+          <span class="hero-line-mask"><span class="hero-line text-accent" style="--delay: 260ms;">Tomorrow's Leaders</span></span>
           <span class="hero-line-mask"><span class="hero-line" style="--delay: 380ms;">Through Knowledge &amp; Character</span></span>
         </h1>
 
@@ -706,7 +730,7 @@
 
         <!-- Dual Editorial CTAs (48px height, 4px radius) -->
         <div class="flex flex-wrap items-center gap-3.5 mt-7 hero-fade" style="--delay: 560ms;">
-          <a href="#admission" class="btn-editorial btn-editorial-primary">
+          <a href="#admission" class="btn-editorial btn-editorial-accent">
             <span>Begin Admission Process</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -718,15 +742,15 @@
         <!-- Hairline Rule + 3 Institutional Metadata Bullets -->
         <ul class="mt-8 pt-5 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted hero-fade" style="--delay: 640ms;">
           <li class="inline-flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
             <span>Affiliated to C.B.S.E., New Delhi</span>
           </li>
           <li class="inline-flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
             <span>Affiliation No: 330225</span>
           </li>
           <li class="inline-flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
             <span>Managed by Kali Charan Singh Memorial Educational Trust</span>
           </li>
         </ul>
@@ -779,10 +803,10 @@
           <div class="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 z-10 flex items-center justify-between gap-4">
             <!-- Bottom-Left Pill Progress Indicators -->
             <div class="flex items-center gap-2" role="tablist" aria-label="Hero slide progress">
-              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(0)" aria-label="Show slide 1"><span class="block h-full bg-white rounded-full transition-all" style="width: 100%"></span></button>
-              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(1)" aria-label="Show slide 2"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
-              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(2)" aria-label="Show slide 3"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
-              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(3)" aria-label="Show slide 4"><span class="block h-full bg-white rounded-full transition-all" style="width: 0%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(0)" aria-label="Show slide 1"><span class="block h-full bg-accent rounded-full transition-all" style="width: 100%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(1)" aria-label="Show slide 2"><span class="block h-full bg-accent rounded-full transition-all" style="width: 0%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(2)" aria-label="Show slide 3"><span class="block h-full bg-accent rounded-full transition-all" style="width: 0%"></span></button>
+              <button type="button" class="slide-progress-bar w-9 sm:w-12 h-1.5 bg-white/35 rounded-full overflow-hidden cursor-pointer" onclick="goToSlide(3)" aria-label="Show slide 4"><span class="block h-full bg-accent rounded-full transition-all" style="width: 0%"></span></button>
             </div>
 
             <!-- Bottom-Right 44px Circular White Controls -->
@@ -813,35 +837,35 @@
 <aside id="scroll-bookmark" class="hidden xl:flex group/bookmark fixed right-2.5 top-1/2 -translate-y-1/2 z-40 items-center gap-2 select-none" aria-label="Page section indicator">
   <!-- Section Tick Marks + Hover Labels -->
   <nav class="flex flex-col items-end gap-5 text-[10px] font-semibold uppercase tracking-[0.14em]">
-    <a href="#home" data-spy-target="home" class="spy-tick group flex items-center gap-2 text-primary transition-colors">
+    <a href="#home" data-spy-target="home" class="spy-tick group flex items-center gap-2 text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Home</span>
-      <span class="spy-line w-5 h-[2px] bg-primary transition-all duration-300"></span>
+      <span class="spy-line w-5 h-[2px] bg-current transition-all duration-300"></span>
     </a>
-    <a href="#about" data-spy-target="about" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+    <a href="#about" data-spy-target="about" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">About</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
-    <a href="#admission" data-spy-target="admission" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+    <a href="#admission" data-spy-target="admission" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Highlights</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
-    <a href="#leadership" data-spy-target="leadership" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+    <a href="#leadership" data-spy-target="leadership" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Leadership</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
-    <a href="#gallery" data-spy-target="gallery" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+    <a href="#gallery" data-spy-target="gallery" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Showcase</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
-    <a href="#contact" data-spy-target="contact" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-primary transition-colors">
+    <a href="#contact" data-spy-target="contact" class="spy-tick group flex items-center gap-2 text-ink-faint hover:text-accent transition-colors">
       <span class="spy-label pointer-events-none opacity-0 group-hover/bookmark:opacity-100 bg-background/95 border border-border px-2 py-0.5 rounded-sm shadow-xs transition-opacity duration-300">Contact</span>
       <span class="spy-line w-3 group-hover:w-5 h-[1px] bg-current transition-all duration-300"></span>
     </a>
   </nav>
 
-  <!-- Vertical Hairline Spine + Animated 10px Burgundy Ribbon -->
-  <div class="relative w-[10px] h-52 bg-border/60 rounded-b-sm overflow-hidden flex justify-center">
-    <div id="bookmark-ribbon-fill" class="w-[10px] bg-primary-light transition-all duration-150 ease-out" style="height: 16%; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%);"></div>
+  <!-- Vertical Hairline Spine + Animated 10px Bright Red Ribbon -->
+  <div class="relative w-[10px] h-52 bg-border rounded-b-sm overflow-hidden flex justify-center">
+    <div id="bookmark-ribbon-fill" class="w-[10px] bg-accent transition-all duration-150 ease-out" style="height: 16%; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%);"></div>
   </div>
 </aside>
 
@@ -883,7 +907,7 @@
           We encourage our students to be innovative by providing them with tools and resources to thrive in an ever-evolving world.
         </p>
 
-        <!-- 3 Institutional Pillars separated by 1px solid #e7dcda hairlines -->
+        <!-- 3 Institutional Pillars separated by 1px navy hairlines -->
         <div id="guidelines" class="divide-y divide-border border-y border-border">
           <div class="py-5 flex items-start gap-4">
             <div class="w-9 h-9 rounded-sm border border-border bg-surface-muted/60 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -976,7 +1000,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 4 — ADMISSIONS & CAREER CALLOUT BAND (.cloth #7a1730)
+     SECTION 4 — ADMISSIONS & CAREER CALLOUT BAND (.cloth #123A91)
 ═══════════════════════════════════════════════════════════════ -->
 <section class="cloth relative overflow-hidden section-pad">
   <!-- Subtle Tone-on-Tone Debossed SJPS Crest Watermark -->
@@ -984,7 +1008,7 @@
     <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
       <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,4"/>
       <path d="M60 14 L92 26 L92 60 C92 80 60 98 60 98 C60 98 28 80 28 60 L28 26 Z" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="2"/>
-      <text x="60" y="70" text-anchor="middle" fill="#7a1730" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" letter-spacing="2">SJPS</text>
+      <text x="60" y="70" text-anchor="middle" fill="#123A91" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" letter-spacing="2">SJPS</text>
     </svg>
   </div>
 
@@ -1063,7 +1087,7 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="label text-on-primary text-[11px]">Open Positions · Now Hiring</span>
+            <span class="label text-on-primary text-[11px] underline decoration-accent decoration-2 underline-offset-4">Open Positions · Now Hiring</span>
             <span class="text-on-primary-faint" aria-hidden="true">·</span>
             <span class="font-display font-bold text-sm text-on-primary">Career Opportunities</span>
           </div>
@@ -1085,7 +1109,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 5 — SCHOOL HIGHLIGHTS (4 EDITORIAL CARDS, --color-sand #f4ede1)
+     SECTION 5 — SCHOOL HIGHLIGHTS (4 EDITORIAL CARDS, 4% #123A91 TINT)
 ═══════════════════════════════════════════════════════════════ -->
 <section id="admission" class="surface-sand section-pad border-b border-border">
   <div class="editorial-container">
@@ -1107,18 +1131,18 @@
       </div>
     </div>
 
-    <!-- Full-width 2px Maroon Rule -->
+    <!-- Full-width 2px Royal Navy Rule -->
     <div class="h-[2px] w-full bg-primary draw-x mt-8 mb-10"></div>
 
     <!-- 4 Numbered Editorial Cards (01 - 04) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
       <!-- Card 01: Aims & Objectives -->
-      <article class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 40ms;">
+      <article class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 40ms;">
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="font-display text-sm font-extrabold text-primary">01</span>
-            <svg class="w-4 h-4 text-ink-faint group-hover:text-primary transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+            <svg class="w-4 h-4 text-ink-faint group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
           </div>
           <div class="aspect-[16/10] rounded-sm overflow-hidden bg-sand-deep mb-4 border border-border">
             <img src="assets/images/school/bento-achievement-podium.jpg"
@@ -1126,7 +1150,7 @@
                  loading="lazy"
                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
-          <div class="label text-primary text-[11px] mb-1.5">Aims &amp; Objectives</div>
+          <div class="label text-accent text-[11px] mb-1.5">Aims &amp; Objectives</div>
           <h3 class="display-sm text-ink text-lg mb-2.5">Nurturing Every Child's Potential</h3>
           <p class="text-ink-muted text-sm leading-relaxed mb-5">
             Every child is born with immense innate potential. The prime objective of this institution is to nurture curiosity, discipline, and character.
@@ -1141,11 +1165,11 @@
       </article>
 
       <!-- Card 02: Motto & Vision -->
-      <article class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 100ms;">
+      <article class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 100ms;">
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="font-display text-sm font-extrabold text-primary">02</span>
-            <svg class="w-4 h-4 text-ink-faint group-hover:text-primary transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <svg class="w-4 h-4 text-ink-faint group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
           <div class="aspect-[16/10] rounded-sm overflow-hidden bg-sand-deep mb-4 border border-border">
             <img src="assets/images/school/bento-morning-assembly.jpg"
@@ -1153,7 +1177,7 @@
                  loading="lazy"
                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
-          <div class="label text-primary text-[11px] mb-1.5">Motto &amp; Vision</div>
+          <div class="label text-accent text-[11px] mb-1.5">Motto &amp; Vision</div>
           <h3 class="display-sm text-ink text-lg mb-2.5">Everyday Towards Progress</h3>
           <p class="text-ink-muted text-sm leading-relaxed mb-5">
             The vision of the school is aptly signified in its motto — "Everyday Towards Progress" — inspiring continuous intellectual and moral growth.
@@ -1168,11 +1192,11 @@
       </article>
 
       <!-- Card 03: Academic Program -->
-      <article id="toppers" class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 160ms;">
+      <article id="toppers" class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 160ms;">
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="font-display text-sm font-extrabold text-primary">03</span>
-            <svg class="w-4 h-4 text-ink-faint group-hover:text-primary transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            <svg class="w-4 h-4 text-ink-faint group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
           </div>
           <div class="aspect-[16/10] rounded-sm overflow-hidden bg-sand-deep mb-4 border border-border">
             <img src="assets/images/school/bento-board-toppers.jpg"
@@ -1180,7 +1204,7 @@
                  loading="lazy"
                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
-          <div class="label text-primary text-[11px] mb-1.5">Academic Program</div>
+          <div class="label text-accent text-[11px] mb-1.5">Academic Program</div>
           <h3 class="display-sm text-ink text-lg mb-2.5">CBSE English Medium +2</h3>
           <p class="text-ink-muted text-sm leading-relaxed mb-5">
             The academic session runs from April to March. Ours is an English medium institution affiliated with CBSE up to +2 level.
@@ -1195,11 +1219,11 @@
       </article>
 
       <!-- Card 04: School Activities -->
-      <article id="econtent" class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 220ms;">
+      <article id="econtent" class="bg-background rounded-md p-6 border border-border flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] group reveal" style="--delay: 220ms;">
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="font-display text-sm font-extrabold text-primary">04</span>
-            <svg class="w-4 h-4 text-ink-faint group-hover:text-primary transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+            <svg class="w-4 h-4 text-ink-faint group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
           </div>
           <div class="aspect-[16/10] rounded-sm overflow-hidden bg-sand-deep mb-4 border border-border">
             <img src="assets/images/school/bento-yoga-wellness.jpg"
@@ -1207,7 +1231,7 @@
                  loading="lazy"
                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
-          <div class="label text-primary text-[11px] mb-1.5">School Activities</div>
+          <div class="label text-accent text-[11px] mb-1.5">School Activities</div>
           <h3 class="display-sm text-ink text-lg mb-2.5">Holistic Growth Programs</h3>
           <p class="text-ink-muted text-sm leading-relaxed mb-5">
             Holistic growth through co-curricular activities, debates, sports championships, and cultural arts programs.
@@ -1253,15 +1277,15 @@
         <p class="eyebrow mb-4">Words of Wisdom</p>
         <h2 class="display-lg text-ink mb-6">Leadership Message</h2>
 
-        <div class="font-display text-6xl leading-none text-primary/25 select-none -mb-3" aria-hidden="true">&ldquo;</div>
+        <div class="font-display text-6xl leading-none text-accent/30 select-none -mb-3" aria-hidden="true">&ldquo;</div>
 
         <blockquote class="text-ink text-xl sm:text-2xl leading-relaxed font-medium italic">
           "In school the teacher is a parent. At home the parent is a teacher. The child is the centre of our universe. Honing a child is perhaps the biggest responsibility for all of us. Now a days, an incessant deterioration of real education demands our deepest commitment to authentic values."
         </blockquote>
 
         <div class="mt-8 pt-6 border-t border-border flex items-center gap-3.5">
-          <span class="w-8 h-[2px] bg-primary flex-shrink-0" aria-hidden="true"></span>
-          <span class="label text-primary">Chairman's Message</span>
+          <span class="w-8 h-[2px] bg-accent flex-shrink-0" aria-hidden="true"></span>
+          <span class="label text-accent">Chairman's Message</span>
         </div>
       </div>
 
@@ -1270,7 +1294,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 7 — VIDEO SHOWCASE & CAMPUS LIFE (#gallery, --color-sand #f4ede1)
+     SECTION 7 — VIDEO SHOWCASE & CAMPUS LIFE (#gallery, 4% #123A91 TINT)
 ═══════════════════════════════════════════════════════════════ -->
 <section id="gallery" class="surface-sand section-pad">
   <div class="editorial-container">
@@ -1288,14 +1312,14 @@
       </div>
     </div>
 
-    <!-- Full-Width 2px Maroon Draw Rule -->
+    <!-- Full-Width 2px Royal Navy Draw Rule -->
     <div class="h-[2px] w-full bg-primary draw-x mt-8 mb-10"></div>
 
     <!-- 4-Card Editorial Video Gallery Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
       <!-- Video Card 1 -->
-      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 40ms;" onclick="openVideoModal('Ganesh Vandana — Annual Day Inauguration')">
+      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 40ms;" onclick="openVideoModal('Ganesh Vandana — Annual Day Inauguration')">
         <div class="relative aspect-video bg-sand-deep overflow-hidden border-b border-border">
           <img src="assets/images/school/video-saraswati-puja.jpg"
                alt="Traditional Saraswati Puja & Ganesh Vandana ceremony at St. Joseph Public School"
@@ -1303,21 +1327,21 @@
                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-scrim/65 via-scrim/20 to-transparent"></div>
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-primary group-hover:border-primary group-hover:scale-105 transition-all duration-300">
+            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-accent group-hover:border-accent group-hover:scale-105 transition-all duration-300">
               <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
           <div class="absolute top-3 right-3 bg-scrim/80 text-on-primary text-xs px-2 py-0.5 rounded-sm font-mono font-medium">3:42</div>
         </div>
         <div class="p-5">
-          <div class="label text-primary text-[11px] mb-1.5">Annual Day</div>
+          <div class="label text-accent text-[11px] mb-1.5">Annual Day</div>
           <h3 class="font-display font-bold text-ink text-base group-hover:text-primary transition-colors">Ganesh Vandana</h3>
           <p class="text-ink-muted text-xs mt-1">Annual Day Inauguration Ceremony</p>
         </div>
       </article>
 
       <!-- Video Card 2 -->
-      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 100ms;" onclick="openVideoModal('Lamp Lighting — Auspicious Ceremony')">
+      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 100ms;" onclick="openVideoModal('Lamp Lighting — Auspicious Ceremony')">
         <div class="relative aspect-video bg-sand-deep overflow-hidden border-b border-border">
           <img src="assets/images/school/video-lamp-lighting.jpg"
                alt="Auspicious Deep Prajwalan ceremonial brass lamp lighting by Chairman and school dignitaries"
@@ -1325,21 +1349,21 @@
                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-scrim/65 via-scrim/20 to-transparent"></div>
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-primary group-hover:border-primary group-hover:scale-105 transition-all duration-300">
+            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-accent group-hover:border-accent group-hover:scale-105 transition-all duration-300">
               <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
           <div class="absolute top-3 right-3 bg-scrim/80 text-on-primary text-xs px-2 py-0.5 rounded-sm font-mono font-medium">2:15</div>
         </div>
         <div class="p-5">
-          <div class="label text-primary text-[11px] mb-1.5">Ceremony</div>
+          <div class="label text-accent text-[11px] mb-1.5">Ceremony</div>
           <h3 class="font-display font-bold text-ink text-base group-hover:text-primary transition-colors">Lamp Lighting</h3>
           <p class="text-ink-muted text-xs mt-1">Auspicious Inaugural Ceremony</p>
         </div>
       </article>
 
       <!-- Video Card 3 -->
-      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 160ms;" onclick="openVideoModal('Welcome Song & Dance — Cultural Program')">
+      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 160ms;" onclick="openVideoModal('Welcome Song & Dance — Cultural Program')">
         <div class="relative aspect-video bg-sand-deep overflow-hidden border-b border-border">
           <img src="assets/images/school/video-welcome-dance.jpg"
                alt="Students performing Welcome Song and cultural dance on stage in front of Dr. Kalam Academic Block"
@@ -1347,21 +1371,21 @@
                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-scrim/65 via-scrim/20 to-transparent"></div>
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-primary group-hover:border-primary group-hover:scale-105 transition-all duration-300">
+            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-accent group-hover:border-accent group-hover:scale-105 transition-all duration-300">
               <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
           <div class="absolute top-3 right-3 bg-scrim/80 text-on-primary text-xs px-2 py-0.5 rounded-sm font-mono font-medium">5:08</div>
         </div>
         <div class="p-5">
-          <div class="label text-primary text-[11px] mb-1.5">Cultural Program</div>
+          <div class="label text-accent text-[11px] mb-1.5">Cultural Program</div>
           <h3 class="font-display font-bold text-ink text-base group-hover:text-primary transition-colors">Welcome Song &amp; Dance</h3>
           <p class="text-ink-muted text-xs mt-1">Student Cultural Performance</p>
         </div>
       </article>
 
       <!-- Video Card 4 -->
-      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 220ms;" onclick="openVideoModal('Chairman\'s Speech — Vision & Address')">
+      <article class="video-card bg-background rounded-md overflow-hidden border border-border cursor-pointer group transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-24px_var(--color-primary-deep)] reveal" style="--delay: 220ms;" onclick="openVideoModal('Chairman\'s Speech — Vision & Address')">
         <div class="relative aspect-video bg-sand-deep overflow-hidden border-b border-border">
           <img src="assets/images/school/video-chairman-address.jpg"
                alt="Chairman delivering keynote address on school vision and academic values"
@@ -1369,14 +1393,14 @@
                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-scrim/65 via-scrim/20 to-transparent"></div>
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-primary group-hover:border-primary group-hover:scale-105 transition-all duration-300">
+            <div class="w-12 h-12 rounded-full bg-scrim/55 border border-white/60 backdrop-blur-xs flex items-center justify-center text-on-primary group-hover:bg-accent group-hover:border-accent group-hover:scale-105 transition-all duration-300">
               <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
           <div class="absolute top-3 right-3 bg-scrim/80 text-on-primary text-xs px-2 py-0.5 rounded-sm font-mono font-medium">8:30</div>
         </div>
         <div class="p-5">
-          <div class="label text-primary text-[11px] mb-1.5">Leadership</div>
+          <div class="label text-accent text-[11px] mb-1.5">Leadership</div>
           <h3 class="font-display font-bold text-ink text-base group-hover:text-primary transition-colors">Chairman's Speech</h3>
           <p class="text-ink-muted text-xs mt-1">Vision, Values &amp; Address</p>
         </div>
@@ -1386,12 +1410,12 @@
   </div>
 </section>
 
-<!-- Editorial Video Modal (#1a0409 scrim) -->
+<!-- Editorial Video Modal (#0B1F4D scrim) -->
 <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-scrim/85 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="bg-background rounded-md p-6 sm:p-8 max-w-lg w-full mx-4 border border-border shadow-[0_24px_60px_-20px_var(--color-primary-deep)]">
     <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-border">
       <h3 id="modal-title" class="font-display font-bold text-lg text-ink"></h3>
-      <button type="button" onclick="closeVideoModal()" class="w-9 h-9 flex items-center justify-center rounded-sm border border-border text-ink-muted hover:text-primary hover:border-primary transition-colors" aria-label="Close modal">
+      <button type="button" onclick="closeVideoModal()" class="w-9 h-9 flex items-center justify-center rounded-sm border border-border text-ink-muted hover:text-accent hover:border-accent transition-colors" aria-label="Close modal">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
@@ -1404,7 +1428,7 @@
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 8 — DEEP MAROON FOOTER (#contact, .cloth-deep #3d0a18)
+     SECTION 8 — DEEP ROYAL NAVY FOOTER (#contact, .cloth-deep #07173D)
 ═══════════════════════════════════════════════════════════════ -->
 <footer id="contact" class="cloth-deep text-on-primary-muted">
   <div class="editorial-container pt-14 pb-10 lg:pt-16 lg:pb-12">
@@ -1417,9 +1441,9 @@
         <div class="flex items-center gap-3.5 mb-4">
           <div class="w-12 h-12 rounded-sm bg-on-primary text-primary border border-white/25 flex items-center justify-center flex-shrink-0">
             <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" aria-hidden="true">
-              <path d="M24 5 L39 10.5 L39 25 C39 33.5 24 41.5 24 41.5 C24 41.5 9 33.5 9 25 L9 10.5 Z" fill="none" stroke="#7a1730" stroke-width="1.5"/>
-              <path d="M16 17.5 C19 16 22 17 24 18.5 C26 17 29 16 32 17.5 V24 C29 22.8 26 23.5 24 25 C22 23.5 19 22.8 16 24 Z" fill="none" stroke="#7a1730" stroke-width="1.3" stroke-linejoin="round"/>
-              <text x="24" y="34" text-anchor="middle" fill="#7a1730" font-family="Bricolage Grotesque, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">SJPS</text>
+              <path d="M24 5 L39 10.5 L39 25 C39 33.5 24 41.5 24 41.5 C24 41.5 9 33.5 9 25 L9 10.5 Z" fill="none" stroke="#123A91" stroke-width="1.5"/>
+              <path d="M16 17.5 C19 16 22 17 24 18.5 C26 17 29 16 32 17.5 V24 C29 22.8 26 23.5 24 25 C22 23.5 19 22.8 16 24 Z" fill="none" stroke="#123A91" stroke-width="1.3" stroke-linejoin="round"/>
+              <text x="24" y="34" text-anchor="middle" fill="#123A91" font-family="Bricolage Grotesque, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">SJPS</text>
             </svg>
           </div>
           <div>
@@ -1467,7 +1491,7 @@
 
       <!-- Col 2: Quick Links -->
       <div class="col-span-1 lg:col-span-2">
-        <h4 class="label text-on-primary pb-3 mb-4 border-b border-white/15">School</h4>
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">School</h4>
         <ul class="space-y-2.5 text-sm">
           <li><a href="#about"     class="text-on-primary-muted hover:text-on-primary transition-colors">About Us</a></li>
           <li><a href="#admission" class="text-on-primary-muted hover:text-on-primary transition-colors">Admissions</a></li>
@@ -1478,7 +1502,7 @@
 
       <!-- Col 3: Academic Portals -->
       <div class="col-span-1 lg:col-span-2">
-        <h4 class="label text-on-primary pb-3 mb-4 border-b border-white/15">Portals</h4>
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Portals</h4>
         <ul class="space-y-2.5 text-sm">
           <li><a href="#toppers"    class="text-on-primary-muted hover:text-on-primary transition-colors">Our Toppers</a></li>
           <li><a href="#econtent"   class="text-on-primary-muted hover:text-on-primary transition-colors">E-Content</a></li>
@@ -1489,7 +1513,7 @@
 
       <!-- Col 4: Office Hours & Affiliation -->
       <div id="downloads" class="col-span-2 lg:col-span-3">
-        <h4 class="label text-on-primary pb-3 mb-4 border-b border-white/15">Office Hours &amp; Campus</h4>
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Office Hours &amp; Campus</h4>
         <div class="space-y-3 text-sm">
           <div>
             <div class="text-xs text-on-primary-faint uppercase tracking-wider font-semibold">Office Hours</div>
@@ -1571,8 +1595,8 @@
       <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Back to Top</span>
     </a>
 
-    <!-- Primary Burgundy FAB Toggle -->
-    <button id="dock-toggle-btn" type="button" class="relative z-10 w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full bg-gradient-to-br from-primary-light via-primary to-primary-dark text-on-primary border border-white/25 shadow-[0_14px_34px_-10px_var(--color-primary-deep)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" aria-expanded="false" aria-label="Open quick contact dock">
+    <!-- Primary Royal Navy FAB Toggle -->
+    <button id="dock-toggle-btn" type="button" class="relative z-10 w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full bg-gradient-to-br from-primary-light via-primary to-primary-dark text-on-primary border border-white/25 ring-2 ring-accent/40 hover:ring-accent shadow-[0_14px_34px_-10px_var(--color-primary-deep)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" aria-expanded="false" aria-label="Open quick contact dock">
       <svg id="dock-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
       <svg id="dock-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
@@ -1840,13 +1864,13 @@
 
     spyTicks.forEach(tick => {
       const isMatch = tick.getAttribute('data-spy-target') === activeId;
-      tick.classList.toggle('text-primary', isMatch);
+      tick.classList.toggle('text-accent', isMatch);
       tick.classList.toggle('text-ink-faint', !isMatch);
       const labelEl = tick.querySelector('.spy-label');
       const lineEl  = tick.querySelector('.spy-line');
       if (labelEl) {
-        labelEl.classList.toggle('text-primary', isMatch);
-        labelEl.classList.toggle('border-primary/40', isMatch);
+        labelEl.classList.toggle('text-accent', isMatch);
+        labelEl.classList.toggle('border-accent/40', isMatch);
       }
       if (lineEl) {
         lineEl.classList.toggle('w-5', isMatch);
