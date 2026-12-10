@@ -365,6 +365,7 @@
           b.classList.toggle('bg-background', !active);
           b.classList.toggle('text-ink-muted', !active);
           b.classList.toggle('border-border', !active);
+          b.classList.toggle('hover:text-primary', !active);
         });
 
         let visibleCount = 0;

@@ -490,6 +490,11 @@ details.faq-item[open] .faq-chevron {
   transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1);
 }
 
+/* ── Active News Filter Contrast Guard ── */
+[data-news-filter][aria-pressed="true"]:hover {
+  color: var(--color-on-primary);
+}
+
 /* ── Reduced Motion Fallbacks ── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
