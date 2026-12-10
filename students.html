@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Life &amp; Achievements — St. Joseph Public School, Begusarai</title>
+  <meta name="description" content="Explore co-curricular clubs, sports championships, CBSE board toppers, cultural programs, and student achievements at St. Joseph Public School, Begusarai." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/school/sjps-logo.png" />
+
+  <!-- Fonts: Bricolage Grotesque & Schibsted Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Shared Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="main.js"></script>
+</head>
+
+<body class="min-h-screen bg-background text-ink overflow-x-hidden w-full selection:bg-primary-tint selection:text-primary">
+
+<div id="home"></div>
+
+<!-- SHARED COLLAPSING HEADER -->
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 bg-sand/95 backdrop-blur-xs border-b border-border/50">
+  <div id="utility-bar" class="utility-strip hidden lg:block border-b border-border/80">
+    <div class="editorial-container flex items-center justify-between h-9 gap-6 text-xs text-ink-muted">
+      <p class="truncate font-medium">CBSE Affiliated · Senior Secondary Upto +2 · Est. 2002</p>
+      <div class="flex items-center gap-4 flex-shrink-0">
+        <a href="about.html#disclosure" class="hover:text-primary transition-colors font-medium">CBSE Disclosure</a>
+        <span class="w-px h-3 bg-border" aria-hidden="true"></span>
+        <a href="#contact" class="hover:text-primary transition-colors font-medium">Contact</a>
+        <span class="w-px h-3 bg-border" aria-hidden="true"></span>
+        <a href="tel:+918404900550" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+          <svg class="w-3.5 h-3.5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          <span class="font-medium">+91 8404900550</span>
+        </a>
+        <span class="w-px h-3 bg-border" aria-hidden="true"></span>
+        <a href="mailto:st.josephpublicschoolbegusarai@gmail.com" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+          <svg class="w-3.5 h-3.5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          <span class="font-medium">st.josephpublicschoolbegusarai@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="editorial-container h-[4.25rem] lg:h-[4.5rem] flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3 min-w-0 group">
+      <div class="w-12 h-10 lg:w-14 lg:h-11 rounded-sm flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]">
+        <img src="assets/images/school/sjps-logo.png" alt="St. Joseph Public School Official Crest" loading="eager" class="w-full h-full object-contain" />
+      </div>
+      <div class="min-w-0">
+        <span class="font-display text-base sm:text-lg font-extrabold text-ink tracking-tight block truncate leading-tight">St. Joseph Public School</span>
+        <span class="text-[10px] sm:text-[11px] text-ink-muted font-semibold tracking-wider uppercase block truncate mt-0.5">KALI NAGAR, BEGUSARAI · CBSE #330225</span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary Navigation">
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-about-menu">
+          <span>About</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-about-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="about.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Our School</div><div class="text-xs text-ink-muted mt-0.5">Story, milestones and affiliation</div></a>
+            <a href="about.html#vision" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Mission &amp; Vision</div><div class="text-xs text-ink-muted mt-0.5">What we aim for, and our motto</div></a>
+            <a href="about.html#leadership" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Leadership</div><div class="text-xs text-ink-muted mt-0.5">Chairman's message and guidance</div></a>
+            <a href="about.html#careers" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Faculty &amp; Careers</div><div class="text-xs text-ink-muted mt-0.5">Teachers and open positions</div></a>
+            <a href="about.html#rules" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">School Rules</div><div class="text-xs text-ink-muted mt-0.5">Conduct, attendance and guidelines</div></a>
+            <a href="about.html#disclosure" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors border-t border-border mt-1 pt-2.5 group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Mandatory Disclosure</div><div class="text-xs text-ink-muted mt-0.5">CBSE public disclosure details</div></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-academics-menu">
+          <span>Academics</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-academics-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="academics.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Curriculum</div><div class="text-xs text-ink-muted mt-0.5">Pre-Nursery to Class XII, CBSE</div></a>
+            <a href="academics.html#stages" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Academic Session</div><div class="text-xs text-ink-muted mt-0.5">April to March terms and examinations</div></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-campus-menu">
+          <span>Campus</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-campus-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="campus.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Facilities</div><div class="text-xs text-ink-muted mt-0.5">Academic block, auditorium and grounds</div></a>
+            <a href="index.html#gallery" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Campus Gallery</div><div class="text-xs text-ink-muted mt-0.5">School events and video showcase</div></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link active" aria-expanded="false" aria-controls="nav-students-menu">
+          <span>Students</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-students-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="students.html" class="block px-3 py-2.5 rounded-sm bg-primary-tint/70 hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-primary">Student Life</div><div class="text-xs text-ink-muted mt-0.5">Sports, yoga, arts, clubs and events</div></a>
+            <a href="students.html#achievements" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Achievements &amp; Toppers</div><div class="text-xs text-ink-muted mt-0.5">CBSE board toppers and medalists</div></a>
+          </div>
+        </div>
+      </div>
+
+      <a href="news.html" class="nav-link">News &amp; Events</a>
+
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-admissions-menu">
+          <span>Admissions</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-admissions-menu" class="nav-dropdown-panel absolute right-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="admissions.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Admission Process</div><div class="text-xs text-ink-muted mt-0.5">Steps, documents and eligibility</div></a>
+            <a href="admissions.html#criteria" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Entrance &amp; Age Criteria</div><div class="text-xs text-ink-muted mt-0.5">Class-wise age and assessment norms</div></a>
+            <a href="admissions.html#enquire" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors border-t border-border mt-1 pt-2.5 group"><div class="text-sm font-semibold text-ink group-hover:text-primary">Enquire Now</div><div class="text-xs text-ink-muted mt-0.5">Ask the admissions office</div></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hidden lg:flex items-center flex-shrink-0">
+      <a href="admissions.html#enquire" class="btn-editorial btn-editorial-primary hover:bg-accent hover:border-accent min-h-[2.5rem] px-4 text-sm"><span>Enquire Now</span><span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="flex lg:hidden items-center gap-2 flex-shrink-0">
+      <a href="tel:+918404900550" class="w-10 h-10 rounded-sm border border-border bg-background/80 text-primary flex items-center justify-center hover:bg-primary-tint transition-colors" aria-label="Call school office">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      </a>
+      <button id="mobile-menu-btn" type="button" class="w-10 h-10 flex flex-col items-center justify-center gap-[7px] rounded-sm border border-border bg-background/80 text-ink hover:border-primary transition-colors" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="ham-bar w-5 h-[1.5px] bg-ink block"></span>
+        <span class="ham-bar w-5 h-[1.5px] bg-ink block"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- FULL-SCREEN ROYAL NAVY MOBILE DRAWER -->
+<div id="mobile-drawer" class="fixed inset-0 z-50 cloth opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col overflow-y-auto" aria-hidden="true">
+  <div class="editorial-container h-[4.25rem] flex items-center justify-between border-b border-white/15 flex-shrink-0">
+    <a href="index.html" class="drawer-link flex items-center gap-3 min-w-0">
+      <div class="w-12 h-10 rounded-sm bg-on-primary p-1 flex items-center justify-center flex-shrink-0 ring-1 ring-accent/40">
+        <img src="assets/images/school/sjps-logo.png" alt="St. Joseph Public School Official Crest" loading="lazy" class="w-full h-full object-contain" />
+      </div>
+      <div class="min-w-0">
+        <span class="font-display text-base font-extrabold text-on-primary block truncate leading-tight">St. Joseph Public School</span>
+        <span class="text-[11px] text-on-primary-muted block truncate">Kali Nagar, Begusarai · CBSE #330225</span>
+      </div>
+    </a>
+    <button id="drawer-close-btn" type="button" class="w-10 h-10 rounded-sm border border-white/30 text-on-primary flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="Close navigation menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="editorial-container py-8 flex-1 flex flex-col justify-between gap-8">
+    <div>
+      <div class="label text-on-primary-muted mb-3">Navigation</div>
+      <nav class="divide-y divide-white/15 border-y border-white/15" aria-label="Mobile Navigation">
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-about" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>About</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-about" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="about.html" class="drawer-link block py-1 hover:text-on-primary">Our School</a>
+            <a href="about.html#vision" class="drawer-link block py-1 hover:text-on-primary">Mission &amp; Vision</a>
+            <a href="about.html#leadership" class="drawer-link block py-1 hover:text-on-primary">Leadership</a>
+            <a href="about.html#careers" class="drawer-link block py-1 hover:text-on-primary">Faculty &amp; Careers</a>
+            <a href="about.html#rules" class="drawer-link block py-1 hover:text-on-primary">School Rules</a>
+            <a href="about.html#disclosure" class="drawer-link block py-1 hover:text-on-primary">Mandatory Disclosure</a>
+          </div>
+        </div>
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-academics" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Academics</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-academics" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="academics.html" class="drawer-link block py-1 hover:text-on-primary">Curriculum</a>
+            <a href="academics.html#stages" class="drawer-link block py-1 hover:text-on-primary">Academic Session</a>
+          </div>
+        </div>
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-campus" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Campus</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-campus" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="campus.html" class="drawer-link block py-1 hover:text-on-primary">Facilities</a>
+            <a href="index.html#gallery" class="drawer-link block py-1 hover:text-on-primary">Campus Gallery</a>
+          </div>
+        </div>
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-students" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Students</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-students" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="students.html" class="drawer-link block py-1 hover:text-on-primary">Student Life</a>
+            <a href="students.html#achievements" class="drawer-link block py-1 hover:text-on-primary">Achievements &amp; Toppers</a>
+          </div>
+        </div>
+        <a href="news.html" class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors">
+          <span>News &amp; Events</span><span class="text-lg opacity-70">→</span>
+        </a>
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-admissions" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Admissions</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-admissions" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="admissions.html" class="drawer-link block py-1 hover:text-on-primary">Admission Process</a>
+            <a href="admissions.html#criteria" class="drawer-link block py-1 hover:text-on-primary">Entrance &amp; Age Criteria</a>
+            <a href="admissions.html#enquire" class="drawer-link block py-1 hover:text-on-primary">Enquire Now</a>
+          </div>
+        </div>
+      </nav>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
+        <a href="admissions.html#enquire" class="drawer-link btn-editorial btn-editorial-paper text-sm w-full"><span>Enquire Now</span><span aria-hidden="true">→</span></a>
+        <a href="tel:+918404900550" class="drawer-link btn-editorial btn-editorial-cloth-outline text-sm w-full"><span>Call Office</span></a>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/15 space-y-2 text-xs text-on-primary-muted">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span>Office: 09:00 AM – 04:00 PM (Mon–Sat)</span>
+        <span>Behind G.D. College, Kali Nagar, Begusarai</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-on-primary font-medium">
+        <a href="tel:+918404900550" class="hover:underline">+91 8404900550</a>
+        <a href="tel:+918405850605" class="hover:underline">+91 8405850605</a>
+        <a href="tel:06243247153" class="hover:underline">06243-247153</a>
+        <a href="mailto:st.josephpublicschoolbegusarai@gmail.com" class="hover:underline break-all">st.josephpublicschoolbegusarai@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BAND 1 — PAGE HERO (surface-sand, single-column)
+═══════════════════════════════════════════════════════════════ -->
+<section id="student-life" class="surface-sand pt-[5.75rem] lg:pt-[8.25rem] pb-14 lg:pb-20 border-b border-border overflow-hidden">
+  <div class="editorial-container">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs font-medium text-ink-muted flex items-center gap-2 hero-fade">
+      <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Students</span>
+      <span aria-hidden="true">/</span>
+      <span class="text-primary font-semibold">Student Life</span>
+    </nav>
+
+    <p class="eyebrow mb-4 hero-fade" style="--delay: 80ms;">Holistic Development</p>
+
+    <h1 class="display-xl text-ink max-w-4xl">
+      <span class="hero-line-wrap"><span class="hero-line" style="--delay: 140ms;">Student Life &amp;</span></span>
+      <span class="hero-line-wrap"><span class="hero-line text-accent" style="--delay: 240ms;">Achievements</span></span>
+    </h1>
+
+    <p class="lede text-ink-muted mt-5 max-w-2xl hero-fade" style="--delay: 360ms;">
+      School-based co-curricular activities, sports championships, cultural ceremonies, and academic honours shaping confident young citizens.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BAND 2 — STICKY SECTION SUB-NAVIGATION
+═══════════════════════════════════════════════════════════════ -->
+<nav class="sticky top-[4.25rem] lg:top-[4.5rem] z-30 bg-background/95 backdrop-blur-xs border-b border-border" aria-label="Students section navigation">
+  <div class="editorial-container flex items-center gap-7 overflow-x-auto subnav-bar">
+    <a href="#achievements" class="subnav-tab is-active">Student Life</a>
+    <a href="#achievements" class="subnav-tab">Achievements &amp; Toppers</a>
+    <a href="#clubs"        class="subnav-tab">Clubs &amp; Co-Curriculars</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BAND 3 — ACTIVITIES & ACHIEVEMENTS PHOTO GRID (surface-paper)
+═══════════════════════════════════════════════════════════════ -->
+<section id="achievements" class="surface-paper section-pad border-b border-border">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 reveal">
+      <div class="lg:col-span-6">
+        <p class="eyebrow mb-3">Beyond the Classroom</p>
+        <h2 class="display-lg text-ink">Campus Life, Honour &amp; Sport</h2>
+      </div>
+      <div class="lg:col-span-6 lg:text-right">
+        <p class="text-ink-muted text-sm sm:text-base max-w-lg lg:ml-auto">
+          Every house championship, cultural stage event, and CBSE academic milestone builds confidence and teamwork.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 40ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/hero-march-past.jpg" alt="Students executing ceremonial march past parade in house uniforms" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Discipline &amp; Leadership</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Ceremonial March Past &amp; House Parade</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Annual synchronized parade fostering pride, posture, and collective house spirit.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 80ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/hero-sports-drill.jpg" alt="Inter-house athletic drills and basketball games at St. Joseph Public School" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Sports Championships</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Inter-House Sports &amp; Athletics</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Basketball, track races, morning drill, and annual inter-house sports meets.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 120ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/bento-board-toppers.jpg" alt="CBSE Board Toppers being honoured by the Chairman and school teachers" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Academic Honours</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">CBSE Board Toppers Felicitation</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Celebrating 100% pass &amp; merit results across Classes X and XII board examinations.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 40ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/bento-achievement-podium.jpg" alt="Medalists receiving prizes on the annual achievement podium" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Student Recognition</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Gold Medalists &amp; Annual Prize Podium</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Honouring scholastic excellence, full attendance, and outstanding house contributions.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 80ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/bento-yoga-wellness.jpg" alt="Students practicing guided yoga and breathing postures inside the activity hall" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Wellness &amp; Focus</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Yoga &amp; Mindfulness Sessions</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Guided daily postures and concentration techniques promoting calm stamina.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 120ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/video-welcome-dance.jpg" alt="Students performing cultural folk and classical dance in traditional stage attire" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Performing Arts</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Annual Cultural Dance &amp; Music</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Vocal choir, classical dance ensembles, and festive annual stage showcases.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 40ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/video-saraswati-puja.jpg" alt="Traditional Saraswati Puja and Ganesh Vandana invocation on campus" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Cultural Roots</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Saraswati Puja &amp; Ganesh Vandana</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Respecting tradition, devotion, and community harmony across school celebrations.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 80ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/video-lamp-lighting.jpg" alt="Chairman and teachers lighting the ceremonial brass lamp on Annual Day" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">School Ceremonies</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Inaugural Lamp Lighting &amp; Assemblies</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Dignified ceremonial inaugurations alongside parents, guests, and faculty mentors.</p>
+        </div>
+      </article>
+
+      <article class="border border-border rounded-md overflow-hidden bg-background reveal" style="--delay: 120ms;">
+        <div class="aspect-[4/3] overflow-hidden bg-sand-deep">
+          <img src="assets/images/school/hero-smart-auditorium.jpg" alt="Students participating in smart auditorium debates and quiz presentations" loading="lazy" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="p-5">
+          <div class="label text-accent text-[11px] mb-1">Intellectual Engagement</div>
+          <h3 class="display-sm text-ink text-lg mb-1.5">Debates, Seminars &amp; Quiz Contests</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">English elocution, general awareness quizzes, and interactive smart auditorium forums.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BAND 4 — CO-CURRICULARS & CLUBS TAG BAND (.cloth #123A91)
+═══════════════════════════════════════════════════════════════ -->
+<section id="clubs" class="cloth section-pad border-b border-white/15">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+
+      <div class="lg:col-span-5 reveal">
+        <p class="eyebrow eyebrow-light mb-3">Activities &amp; Societies</p>
+        <h2 class="display-lg text-on-primary">Clubs, Sports &amp; Cultural Societies</h2>
+        <p class="text-on-primary-muted text-sm sm:text-base mt-4 leading-relaxed">
+          30+ annual co-curricular events &amp; house competitions ensure every student discovers strengths on the field, stage, or podium.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-wrap gap-2.5 reveal" style="--delay: 100ms;">
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Basketball &amp; Athletics</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Debates &amp; Elocution</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Music &amp; Vocal Arts</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Classical &amp; Folk Dance</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Science &amp; Innovation Club</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Yoga &amp; Fitness</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Eco &amp; Discipline Squad</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Four-House Competition System</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Quiz &amp; Olympiad Forum</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Morning Assembly Choir</span>
+        <span class="px-4 py-2 rounded-full border border-white/25 bg-primary-dark/50 text-sm font-medium text-on-primary">Fine Arts &amp; Craft Workshop</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BAND 5 — SHARED ADMISSIONS CTA BAND (.cloth #123A91)
+═══════════════════════════════════════════════════════════════ -->
+<section class="cloth section-pad relative overflow-hidden">
+  <img src="assets/images/school/sjps-logo.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-10 -bottom-10 w-64 sm:w-80 opacity-[0.06] mix-blend-screen invert grayscale" />
+  <div class="editorial-container relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal">
+    <div>
+      <p class="eyebrow eyebrow-light mb-3">Join Our Community</p>
+      <h2 class="display-md text-on-primary">Admissions Open 2026–27 · Pre-Nursery to Class XII</h2>
+      <p class="text-on-primary-muted text-sm sm:text-base mt-2 max-w-2xl">
+        Explore student life first-hand at our Begusarai campus or watch highlights in our video gallery.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3.5 flex-shrink-0">
+      <a href="admissions.html#enquire" class="btn-editorial btn-editorial-paper"><span>Enquire Now</span><span aria-hidden="true">→</span></a>
+      <a href="index.html#gallery" class="btn-editorial btn-editorial-cloth-outline"><span>Video Showcase</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SHARED FOOTER & RADIAL DOCK -->
+<footer id="contact" class="cloth-deep text-on-primary-muted">
+  <div class="editorial-container pt-14 pb-10 lg:pt-16 lg:pb-12">
+    <div class="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div class="col-span-2 lg:col-span-5 border-b border-white/15 pb-8 lg:border-b-0 lg:pb-0">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-14 h-12 rounded-sm bg-on-primary p-1 border border-white/25 flex items-center justify-center flex-shrink-0">
+            <img src="assets/images/school/sjps-logo.png" alt="St. Joseph Public School Official Crest" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-on-primary text-lg leading-tight">St. Joseph Public School</h3>
+            <p class="text-on-primary-muted text-xs mt-0.5">Kali Nagar, Begusarai · Est. 2002</p>
+          </div>
+        </div>
+        <p class="text-on-primary-muted text-sm leading-relaxed max-w-md mb-5">
+          Founded on 20th January 2002 behind G.D. College, Begusarai. Dedicated to holistic educational excellence, character development, and academic success.
+        </p>
+        <ul class="space-y-2.5 text-sm mb-6">
+          <li class="flex items-start gap-2.5 text-on-primary-muted">
+            <svg class="w-4 h-4 text-on-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span>Behind G.D. College, Kali Nagar, Begusarai — 1.5 km from town center</span>
+          </li>
+          <li class="flex items-center gap-2.5 flex-wrap">
+            <svg class="w-4 h-4 text-on-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            <a href="tel:+918404900550" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">+91 8404900550</a>
+            <span class="text-on-primary-faint" aria-hidden="true">·</span>
+            <a href="tel:+918405850605" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">+91 8405850605</a>
+            <span class="text-on-primary-faint" aria-hidden="true">·</span>
+            <a href="tel:06243247153" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">06243-247153</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-on-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            <a href="mailto:st.josephpublicschoolbegusarai@gmail.com" class="text-on-primary hover:text-on-primary-muted transition-colors break-all text-xs sm:text-sm font-medium">st.josephpublicschoolbegusarai@gmail.com</a>
+          </li>
+        </ul>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="admissions.html#enquire" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm"><span>Enquire Now</span><span aria-hidden="true">→</span></a>
+          <a href="admissions.html" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm"><span>Admission Process</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="col-span-1 lg:col-span-2">
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Explore</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="about.html" class="text-on-primary-muted hover:text-on-primary transition-colors">Our School</a></li>
+          <li><a href="academics.html" class="text-on-primary-muted hover:text-on-primary transition-colors">Curriculum</a></li>
+          <li><a href="campus.html" class="text-on-primary-muted hover:text-on-primary transition-colors">Facilities</a></li>
+          <li><a href="students.html" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">Student Life</a></li>
+          <li><a href="news.html" class="text-on-primary-muted hover:text-on-primary transition-colors">News &amp; Events</a></li>
+        </ul>
+      </div>
+      <div class="col-span-1 lg:col-span-2">
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Information</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="admissions.html" class="text-on-primary-muted hover:text-on-primary transition-colors">Admission Process</a></li>
+          <li><a href="admissions.html#criteria" class="text-on-primary-muted hover:text-on-primary transition-colors">Age Criteria</a></li>
+          <li><a href="about.html#leadership" class="text-on-primary-muted hover:text-on-primary transition-colors">Leadership</a></li>
+          <li><a href="about.html#careers" class="text-on-primary-muted hover:text-on-primary transition-colors">Faculty &amp; Careers</a></li>
+          <li><a href="about.html#rules" class="text-on-primary-muted hover:text-on-primary transition-colors">School Rules</a></li>
+        </ul>
+      </div>
+      <div class="col-span-2 lg:col-span-3">
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Office Hours &amp; Campus</h4>
+        <div class="space-y-3 text-sm">
+          <div>
+            <div class="text-xs text-on-primary-faint uppercase tracking-wider font-semibold">Office Hours</div>
+            <p class="text-on-primary font-medium mt-0.5">Mon – Sat: 09:00 AM – 04:00 PM</p>
+            <p class="text-xs text-on-primary-muted mt-0.5">Admissions &amp; Enquiry Desk</p>
+          </div>
+          <div class="pt-2 border-t border-white/10">
+            <div class="text-xs text-on-primary-faint uppercase tracking-wider font-semibold">Board Affiliation</div>
+            <p class="text-on-primary font-medium mt-0.5">CBSE #330225 · Upto +2 Level</p>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex flex-wrap gap-3 text-xs">
+            <a href="index.html#gallery" class="text-on-primary hover:underline">Campus Gallery</a>
+            <span class="text-on-primary-faint" aria-hidden="true">·</span>
+            <a href="about.html#disclosure" class="text-on-primary hover:underline">Mandatory Disclosure</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="about.html#disclosure" class="mt-10 rounded-md border border-white/20 bg-primary-dark/40 hover:bg-primary-dark/70 hover:border-white/35 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 transition-colors group">
+      <div class="flex items-start sm:items-center gap-3">
+        <svg class="w-5 h-5 text-on-primary flex-shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        <span class="text-xs sm:text-sm font-medium text-on-primary leading-relaxed">
+          Affiliated to C.B.S.E., New Delhi · Affiliation No: 330225 · Managed by Kali Charan Singh Memorial Educational Trust
+        </span>
+      </div>
+      <span class="text-on-primary font-semibold text-base flex-shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="editorial-container py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs text-on-primary-muted">
+      <p>© 2026 St. Joseph Public School. All rights reserved.</p>
+      <div class="flex items-center gap-3">
+        <a href="about.html#rules" class="hover:text-on-primary transition-colors">Rules</a>
+        <span class="text-on-primary-faint" aria-hidden="true">·</span>
+        <a href="about.html#disclosure" class="hover:text-on-primary transition-colors">Disclosure</a>
+        <span class="text-on-primary-faint" aria-hidden="true">·</span>
+        <a href="admissions.html" class="hover:text-on-primary transition-colors">Admissions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="dock-scrim" class="fixed inset-0 z-40 bg-scrim/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+<div id="radial-dock" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50">
+  <div class="relative w-14 h-14 sm:w-[62px] sm:h-[62px]">
+    <a href="tel:+918404900550" style="--tx: 0px; --ty: -82px; transition-delay: 20ms;" class="dock-item absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Call +91 8404900550">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">+91 8404900550</span>
+    </a>
+    <a href="tel:06243247153" style="--tx: -52px; --ty: -70px; transition-delay: 50ms;" class="dock-item absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Call Landline 06243-247153">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">06243-247153</span>
+    </a>
+    <a href="mailto:st.josephpublicschoolbegusarai@gmail.com" style="--tx: -82px; --ty: -28px; transition-delay: 80ms;" class="dock-item absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Email St. Joseph Public School">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Email Office</span>
+    </a>
+    <a href="admissions.html#enquire" style="--tx: -76px; --ty: 24px; transition-delay: 110ms;" class="dock-item dock-nav-link absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Go to Admission Enquiry">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Enquire Now</span>
+    </a>
+    <a href="#home" style="--tx: 0px; --ty: -136px; transition-delay: 140ms;" class="dock-item dock-nav-link absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Back to Top">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Back to Top</span>
+    </a>
+    <button id="dock-toggle-btn" type="button" class="relative z-10 w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full bg-gradient-to-br from-primary-light via-primary to-primary-dark text-on-primary border border-white/25 ring-2 ring-accent/40 hover:ring-accent shadow-[0_14px_34px_-10px_var(--color-primary-deep)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" aria-expanded="false" aria-label="Open quick contact dock">
+      <svg id="dock-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      <svg id="dock-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+</div>
+
+</body>
+</html>
