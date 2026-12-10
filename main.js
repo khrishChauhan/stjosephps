@@ -1,0 +1,418 @@
+(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── 1. Unified Collapsing Header & Multi-Dropdown Navigation ──────────
+  const siteHeader = document.getElementById('site-header');
+  function updateHeaderState() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  updateHeaderState();
+
+  const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+  function closeAllDropdowns(except = null) {
+    dropdowns.forEach((drop) => {
+      if (drop === except) return;
+      drop.classList.remove('is-open');
+      const btn = drop.querySelector('button[aria-expanded]');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  dropdowns.forEach((drop) => {
+    const btn = drop.querySelector('button[aria-expanded]');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !drop.classList.contains('is-open');
+      closeAllDropdowns(willOpen ? drop : null);
+      drop.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+    drop.querySelectorAll('.nav-dropdown-panel a').forEach((link) => {
+      link.addEventListener('click', () => closeAllDropdowns());
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-dropdown')) {
+      closeAllDropdowns();
+    }
+  });
+
+  // ── 2. Full-Screen Royal Navy Mobile Drawer & Accordions ────────────
+  const mobileMenuBtn  = document.getElementById('mobile-menu-btn');
+  const drawerCloseBtn = document.getElementById('drawer-close-btn');
+  const drawer         = document.getElementById('mobile-drawer');
+  const drawerLinks    = document.querySelectorAll('#mobile-drawer a.drawer-link');
+  let isDrawerOpen     = false;
+
+  function openMobileDrawer() {
+    if (!drawer) return;
+    isDrawerOpen = true;
+    mobileMenuBtn?.classList.add('active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    drawer.classList.remove('opacity-0', 'pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('overflow-hidden');
+  }
+
+  function closeMobileDrawer() {
+    if (!drawer) return;
+    isDrawerOpen = false;
+    mobileMenuBtn?.classList.remove('active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    drawer.classList.add('opacity-0', 'pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  mobileMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isDrawerOpen ? closeMobileDrawer() : openMobileDrawer();
+  });
+  drawerCloseBtn?.addEventListener('click', closeMobileDrawer);
+  drawerLinks.forEach((link) => link.addEventListener('click', closeMobileDrawer));
+
+  document.querySelectorAll('[data-accordion-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('hidden', expanded);
+      btn.querySelector('[data-accordion-caret]')?.classList.toggle('rotate-180', !expanded);
+    });
+  });
+
+  // ── 3. Sticky Section Sub-Navigation Scroll Highlight ───────────────
+  const subnavTabs = Array.from(document.querySelectorAll('.subnav-tab'));
+  const subnavAnchorTabs = subnavTabs.filter((tab) => (tab.getAttribute('href') || '').startsWith('#'));
+
+  function updateSubnavActive() {
+    if (!subnavAnchorTabs.length) return;
+    const offset = window.scrollY + 180;
+    let activeTab = subnavAnchorTabs[0];
+    subnavAnchorTabs.forEach((tab) => {
+      const target = document.querySelector(tab.getAttribute('href'));
+      if (target && target.offsetTop <= offset) {
+        activeTab = tab;
+      }
+    });
+    subnavAnchorTabs.forEach((tab) => {
+      tab.classList.toggle('is-active', tab === activeTab);
+    });
+  }
+
+  // ── 4. Hero Carousel (Homepage) ─────────────────────────────────────
+  const slides       = document.querySelectorAll('.hero-slide');
+  const progressBars = document.querySelectorAll('.slide-progress-bar span');
+  if (slides.length) {
+    let currentSlide     = 0;
+    let paused           = prefersReducedMotion;
+    let intervalId       = null;
+    let progressVal      = 0;
+    let progressInterval = null;
+    const DURATION       = 6000;
+    const TICK           = 50;
+
+    function updateProgressBars() {
+      progressBars.forEach((bar, idx) => {
+        if (idx < currentSlide) {
+          bar.style.width = '100%';
+        } else if (idx === currentSlide) {
+          bar.style.width = (paused ? 100 : Math.min(progressVal, 100)) + '%';
+        } else {
+          bar.style.width = '0%';
+        }
+      });
+    }
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      resetProgress();
+    }
+
+    function resetProgress() {
+      progressVal = 0;
+      updateProgressBars();
+      clearInterval(progressInterval);
+      if (!paused) startProgress();
+    }
+
+    function startProgress() {
+      progressInterval = setInterval(() => {
+        progressVal += (TICK / DURATION) * 100;
+        updateProgressBars();
+      }, TICK);
+    }
+
+    function startAutoplay() {
+      clearInterval(intervalId);
+      if (prefersReducedMotion) return;
+      intervalId = setInterval(() => {
+        if (!paused) goToSlide(currentSlide + 1);
+      }, DURATION);
+    }
+
+    const handlePrev = () => { goToSlide(currentSlide - 1); startAutoplay(); };
+    const handleNext = () => { goToSlide(currentSlide + 1); startAutoplay(); };
+
+    window.goToSlide = goToSlide;
+    document.getElementById('prev-slide')?.addEventListener('click', handlePrev);
+    document.getElementById('next-slide')?.addEventListener('click', handleNext);
+
+    const heroEl = document.getElementById('hero-section');
+    let touchStartX = 0;
+    heroEl?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroEl?.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) diff < 0 ? handleNext() : handlePrev();
+    }, { passive: true });
+
+    document.getElementById('pause-btn')?.addEventListener('click', () => {
+      paused = !paused;
+      document.getElementById('pause-icon')?.classList.toggle('hidden', paused);
+      document.getElementById('play-icon')?.classList.toggle('hidden', !paused);
+      if (paused) clearInterval(progressInterval);
+      else startProgress();
+      updateProgressBars();
+    });
+
+    startAutoplay();
+    resetProgress();
+  }
+
+  // ── 5. Editorial Scroll Reveal, Plate Reveal, Rule Draw & Counters ──
+  let countersAnimated = false;
+  function animateCounters() {
+    if (countersAnimated) return;
+    countersAnimated = true;
+    document.querySelectorAll('.stat-counter').forEach((counter) => {
+      const target = +counter.getAttribute('data-target');
+      if (!target) return;
+      if (prefersReducedMotion) {
+        counter.textContent = target;
+        return;
+      }
+      const duration = 1400;
+      const startTime = performance.now();
+      function updateNumber(currentTime) {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(updateNumber);
+        else counter.textContent = target;
+      }
+      requestAnimationFrame(updateNumber);
+    });
+  }
+
+  const editorialTargets = Array.from(document.querySelectorAll('.reveal, .plate-reveal, .draw-x, .draw-y'));
+  function revealElement(el) {
+    if (!el || el.classList.contains('in-view')) return;
+    el.classList.add('in-view');
+    if (el.id === 'stats-strip' || el.querySelector('.stat-counter')) {
+      animateCounters();
+    }
+  }
+
+  function checkVisibleEditorialTargets() {
+    const triggerBottom = window.innerHeight * 0.96;
+    editorialTargets.forEach((el) => {
+      if (el.classList.contains('in-view')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerBottom && rect.bottom >= 0) {
+        revealElement(el);
+      }
+    });
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    editorialTargets.forEach(revealElement);
+    animateCounters();
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealElement(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+
+    editorialTargets.forEach((el) => revealObserver.observe(el));
+    window.addEventListener('scroll', checkVisibleEditorialTargets, { passive: true });
+    checkVisibleEditorialTargets();
+  }
+
+  // ── 6. Right-Edge Scroll-Spy Bookmark Ribbon (Homepage) ─────────────
+  const scrollBookmark = document.getElementById('scroll-bookmark');
+  const spySections    = ['home', 'about', 'admission', 'leadership', 'gallery', 'contact'];
+  const spyTicks       = document.querySelectorAll('.spy-tick');
+  const ribbonFill     = document.getElementById('bookmark-ribbon-fill');
+
+  function updateScrollSpy() {
+    if (!scrollBookmark) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPct = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 12), 100) : 12;
+    if (ribbonFill) ribbonFill.style.height = scrollPct.toFixed(1) + '%';
+
+    let activeId = 'home';
+    const offset = window.scrollY + window.innerHeight * 0.32;
+    spySections.forEach((id) => {
+      const targetEl = id === 'home' ? document.getElementById('hero-section') : document.getElementById(id);
+      if (targetEl && targetEl.offsetTop <= offset) {
+        activeId = id;
+      }
+    });
+
+    spyTicks.forEach((tick) => {
+      const isMatch = tick.getAttribute('data-spy-target') === activeId;
+      tick.classList.toggle('text-accent', isMatch);
+      tick.classList.toggle('text-ink-faint', !isMatch);
+      const labelEl = tick.querySelector('.spy-label');
+      const lineEl  = tick.querySelector('.spy-line');
+      if (labelEl) {
+        labelEl.classList.toggle('text-accent', isMatch);
+        labelEl.classList.toggle('border-accent/40', isMatch);
+      }
+      if (lineEl) {
+        lineEl.classList.toggle('w-5', isMatch);
+        lineEl.classList.toggle('w-3', !isMatch);
+        lineEl.classList.toggle('h-[2px]', isMatch);
+        lineEl.classList.toggle('h-[1px]', !isMatch);
+      }
+    });
+  }
+  updateScrollSpy();
+
+  window.addEventListener('scroll', () => {
+    updateHeaderState();
+    updateScrollSpy();
+    updateSubnavActive();
+  }, { passive: true });
+
+  // ── 7. Bottom-Right Radial Contact Dock ─────────────────────────────
+  const radialDock    = document.getElementById('radial-dock');
+  const dockToggleBtn = document.getElementById('dock-toggle-btn');
+  const dockScrim     = document.getElementById('dock-scrim');
+  const dockIconOpen  = document.getElementById('dock-icon-open');
+  const dockIconClose = document.getElementById('dock-icon-close');
+  let isDockOpen      = false;
+
+  function setDockOpen(open) {
+    if (!radialDock) return;
+    isDockOpen = open;
+    radialDock.classList.toggle('dock-open', open);
+    dockToggleBtn?.setAttribute('aria-expanded', String(open));
+    dockIconOpen?.classList.toggle('hidden', open);
+    dockIconClose?.classList.toggle('hidden', !open);
+    dockScrim?.classList.toggle('opacity-0', !open);
+    dockScrim?.classList.toggle('pointer-events-none', !open);
+    dockScrim?.classList.toggle('opacity-100', open);
+    dockScrim?.classList.toggle('pointer-events-auto', open);
+  }
+
+  dockToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDockOpen(!isDockOpen);
+  });
+  dockScrim?.addEventListener('click', () => setDockOpen(false));
+  document.querySelectorAll('#radial-dock .dock-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setDockOpen(false));
+  });
+
+  // ── 8. Video Modal (Homepage) ───────────────────────────────────────
+  const videoModal = document.getElementById('video-modal');
+  const modalTitle = document.getElementById('modal-title');
+  function openVideoModal(title) {
+    if (!videoModal || !modalTitle) return;
+    modalTitle.textContent = title;
+    videoModal.classList.remove('hidden');
+    videoModal.classList.add('flex');
+  }
+  function closeVideoModal() {
+    if (!videoModal) return;
+    videoModal.classList.add('hidden');
+    videoModal.classList.remove('flex');
+  }
+  window.openVideoModal = openVideoModal;
+  window.closeVideoModal = closeVideoModal;
+  videoModal?.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeVideoModal();
+  });
+
+  // ── 9. News & Events Category Filters (news.html) ───────────────────
+  const filterBtns  = Array.from(document.querySelectorAll('[data-news-filter]'));
+  const newsCards   = Array.from(document.querySelectorAll('[data-news-category]'));
+  const emptyState  = document.getElementById('news-empty-state');
+
+  if (filterBtns.length && newsCards.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-news-filter');
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('bg-background', !active);
+          b.classList.toggle('text-ink-muted', !active);
+          b.classList.toggle('border-border', !active);
+        });
+
+        let visibleCount = 0;
+        newsCards.forEach((card) => {
+          const cat = card.getAttribute('data-news-category');
+          const match = selected === 'all' || cat === selected;
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCount += 1;
+        });
+
+        emptyState?.classList.toggle('hidden', visibleCount > 0);
+      });
+    });
+  }
+
+  // ── 10. Admissions Enquiry Form Feedback (admissions.html) ──────────
+  const enquiryForm    = document.getElementById('admissions-enquiry-form');
+  const enquirySuccess = document.getElementById('enquiry-confirmation');
+
+  enquiryForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!enquiryForm.checkValidity()) {
+      enquiryForm.reportValidity();
+      return;
+    }
+    const parentName = document.getElementById('parent-name')?.value?.trim() || 'Parent';
+    const classLevel = document.getElementById('applying-class')?.value || 'selected class';
+    const summaryEl  = document.getElementById('enquiry-confirmation-text');
+    if (summaryEl) {
+      summaryEl.textContent = `Thank you, ${parentName}. Your enquiry for ${classLevel} has been recorded. Our Admissions Office will contact you during office hours (09:00 AM – 04:00 PM, Mon–Sat), or reach us directly at +91 8404900550.`;
+    }
+    enquiryForm.classList.add('hidden');
+    enquirySuccess?.classList.remove('hidden');
+    enquirySuccess?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('enquiry-reset-btn')?.addEventListener('click', () => {
+    enquiryForm?.reset();
+    enquirySuccess?.classList.add('hidden');
+    enquiryForm?.classList.remove('hidden');
+  });
+
+  // Global Escape handler
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (isDrawerOpen) closeMobileDrawer();
+    if (isDockOpen) setDockOpen(false);
+    closeAllDropdowns();
+    if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
+  });
+})();

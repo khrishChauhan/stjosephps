@@ -14,495 +14,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN & Shared Config -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-            sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              DEFAULT: '#123A91',
-              dark: '#0B245C',
-              deep: '#07173D',
-              light: '#1B4CB8',
-              tint: '#EEF3FC',
-            },
-            accent: {
-              DEFAULT: '#F20B1C',
-              dark: '#C90816',
-              tint: '#FDE8EA',
-            },
-            'on-primary': {
-              DEFAULT: '#FFFFFF',
-              muted: 'rgba(255, 255, 255, 0.80)',
-              faint: 'rgba(255, 255, 255, 0.52)',
-            },
-            background: '#FFFFFF',
-            'surface-muted': '#F4F7FC',
-            sand: {
-              DEFAULT: '#F4F7FC',
-              deep: '#E8EEF8',
-            },
-            ink: {
-              DEFAULT: '#0B1F4D',
-              muted: 'rgba(18, 58, 145, 0.72)',
-              faint: 'rgba(18, 58, 145, 0.56)',
-            },
-            border: 'rgba(18, 58, 145, 0.14)',
-            margin: 'rgba(18, 58, 145, 0.25)',
-            scrim: '#0B1F4D',
-          },
-          borderRadius: {
-            sm: '4px',
-            md: '8px',
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* ── Official SJPS Tri-Color Design Tokens (#123A91 / #F20B1C / #FFFFFF) ── */
-    :root {
-      --color-primary: #123A91;
-      --color-primary-dark: #0B245C;
-      --color-primary-deep: #07173D;
-      --color-primary-light: #1B4CB8;
-      --color-primary-tint: #EEF3FC;
-      --color-accent: #F20B1C;
-      --color-accent-dark: #C90816;
-      --color-accent-tint: #FDE8EA;
-      --color-on-primary: #FFFFFF;
-      --color-on-primary-muted: rgba(255, 255, 255, 0.80);
-      --color-on-primary-faint: rgba(255, 255, 255, 0.52);
-      --color-background: #FFFFFF;
-      --color-surface-muted: #F4F7FC;
-      --color-sand: #F4F7FC;
-      --color-sand-deep: #E8EEF8;
-      --color-text: #0B1F4D;
-      --color-text-muted: rgba(18, 58, 145, 0.72);
-      --color-text-faint: rgba(18, 58, 145, 0.56);
-      --color-border: rgba(18, 58, 145, 0.14);
-      --color-margin: rgba(18, 58, 145, 0.25);
-      --color-scrim: #0B1F4D;
-
-      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-      --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-      --dock-spring: cubic-bezier(0.3, 1.35, 0.5, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-sans);
-      color: var(--color-text);
-      background-color: var(--color-background);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      font-family: var(--font-display);
-    }
-
-    /* ── Editorial Surfaces ("Cloth & Paper") ── */
-    .surface-sand { background-color: var(--color-sand); color: var(--color-text); }
-    .surface-paper { background-color: var(--color-background); color: var(--color-text); }
-    .cloth { background-color: var(--color-primary); color: var(--color-on-primary); }
-    .cloth-dark { background-color: var(--color-primary-dark); color: var(--color-on-primary); }
-    .cloth-deep { background-color: var(--color-primary-deep); color: var(--color-on-primary); }
-
-    /* ── Container & Vertical Rhythm ── */
-    .editorial-container {
-      width: 100%;
-      max-width: 90rem;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: clamp(1.25rem, 5vw, 4.5rem);
-      padding-right: clamp(1.25rem, 5vw, 4.5rem);
-    }
-    .section-pad {
-      padding-top: clamp(3.5rem, 6vw, 5.5rem);
-      padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
-    }
-
-    /* ── Fluid Editorial Type Scale ── */
-    .display-xl {
-      font-family: var(--font-display);
-      font-size: clamp(2.375rem, 4.6vw, 4rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.035em;
-    }
-    .display-lg {
-      font-family: var(--font-display);
-      font-size: clamp(1.875rem, 3.2vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-    .display-md {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
-    .display-sm {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .lede {
-      font-family: var(--font-sans);
-      font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
-      line-height: 1.6;
-    }
-    .label {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      line-height: 1.4;
-    }
-    .eyebrow {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      line-height: 1.4;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--color-accent);
-    }
-    .eyebrow::before {
-      content: '';
-      display: block;
-      width: 1.75rem;
-      height: 2px;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-    .cloth .eyebrow,
-    .cloth-deep .eyebrow {
-      color: var(--color-on-primary-muted);
-    }
-    .cloth .eyebrow::before,
-    .cloth-deep .eyebrow::before {
-      background: var(--color-accent);
-    }
-
-    /* ── Buttons ── */
-    .btn-editorial {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.625rem;
-      min-height: 3rem;
-      padding: 0 1.5rem;
-      border-radius: 4px;
-      font-family: var(--font-sans);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      line-height: 1;
-      transition: background-color 350ms var(--ease-out-quart), color 350ms var(--ease-out-quart), border-color 350ms var(--ease-out-quart), transform 350ms var(--ease-out-expo);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-editorial-primary {
-      background-color: var(--color-primary);
-      color: var(--color-on-primary);
-      border: 1px solid var(--color-primary);
-    }
-    .btn-editorial-primary:hover {
-      background-color: var(--color-primary-dark);
-      border-color: var(--color-primary-dark);
-    }
-    .btn-editorial-accent {
-      background-color: var(--color-accent);
-      color: var(--color-on-primary);
-      border: 1px solid var(--color-accent);
-    }
-    .btn-editorial-accent:hover {
-      background-color: var(--color-accent-dark);
-      border-color: var(--color-accent-dark);
-    }
-    .btn-editorial-outline {
-      background-color: transparent;
-      color: var(--color-primary);
-      border: 1px solid var(--color-primary);
-    }
-    .btn-editorial-outline:hover {
-      background-color: var(--color-primary-tint);
-    }
-    .btn-editorial-paper {
-      background-color: var(--color-on-primary);
-      color: var(--color-primary);
-      border: 1px solid var(--color-on-primary);
-    }
-    .btn-editorial-paper:hover {
-      background-color: var(--color-primary-tint);
-    }
-    .btn-editorial-cloth-outline {
-      background-color: transparent;
-      color: var(--color-on-primary);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-    .btn-editorial-cloth-outline:hover {
-      background-color: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* ── Header & Animated Nav Underlines ── */
-    .site-header {
-      transition: background-color 500ms var(--ease-out-quart), box-shadow 500ms var(--ease-out-quart), border-color 500ms var(--ease-out-quart);
-    }
-    .site-header.is-scrolled {
-      background-color: var(--color-background);
-      border-bottom-color: transparent;
-      box-shadow: 0 1px 0 var(--color-border), 0 12px 32px -24px var(--color-primary-deep);
-    }
-    .utility-strip {
-      max-height: 2.5rem;
-      opacity: 1;
-      overflow: hidden;
-      transition: max-height 450ms var(--ease-out-quart), opacity 350ms var(--ease-out-quart), border-color 350ms ease;
-    }
-    .site-header.is-scrolled .utility-strip {
-      max-height: 0;
-      opacity: 0;
-      border-bottom-color: transparent;
-    }
-
-    .nav-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.375rem 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      transition: color 300ms var(--ease-out-quart);
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background-color: var(--color-accent);
-      transform: scaleX(0);
-      transform-origin: right center;
-      transition: transform 420ms var(--ease-out-expo);
-    }
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--color-primary);
-    }
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      transform: scaleX(1);
-      transform-origin: left center;
-    }
-
-    /* ── Ink Link (Sweeping Underline + Arrow Slide) ── */
-    .ink-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--color-primary);
-      padding-bottom: 2px;
-      transition: color 300ms var(--ease-out-quart);
-    }
-    .ink-link:hover {
-      color: var(--color-accent);
-    }
-    .ink-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background-color: currentColor;
-      transform: scaleX(1);
-      transform-origin: left center;
-      transition: transform 450ms var(--ease-out-expo);
-    }
-    .ink-link:hover::after {
-      transform: scaleX(0);
-      transform-origin: right center;
-    }
-    .ink-link .ink-arrow {
-      display: inline-block;
-      transition: transform 400ms var(--ease-out-expo);
-    }
-    .ink-link:hover .ink-arrow {
-      transform: translateX(4px);
-    }
-
-    /* ── Hero Entrance Choreography ── */
-    .hero-line-mask {
-      display: block;
-      overflow: hidden;
-    }
-    .hero-line {
-      display: block;
-      transform: translateY(105%);
-      animation: heroLineIn 1.2s var(--ease-out-expo) var(--delay, 0ms) forwards;
-    }
-    @keyframes heroLineIn {
-      from { transform: translateY(105%); }
-      to   { transform: translateY(0); }
-    }
-    .hero-fade {
-      opacity: 0;
-      transform: translateY(1rem);
-      animation: heroFadeIn 1s var(--ease-out-expo) var(--delay, 0ms) forwards;
-    }
-    @keyframes heroFadeIn {
-      from { opacity: 0; transform: translateY(1rem); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Slide Frame */
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 900ms var(--ease-out-quart), visibility 900ms;
-    }
-    .hero-slide.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .hero-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.14);
-    }
-    .hero-slide.active .hero-image {
-      animation: heroImageSettle 2.4s var(--ease-out-expo) forwards;
-    }
-    @keyframes heroImageSettle {
-      from { transform: scale(1.14); }
-      to   { transform: scale(1.02); }
-    }
-
-    /* ── Scroll Reveal, Plate Reveal & Rule Draw ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(1.75rem);
-      transition: opacity 1s var(--ease-out-expo) var(--delay, 0ms), transform 1s var(--ease-out-expo) var(--delay, 0ms);
-      will-change: opacity, transform;
-    }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .plate-reveal {
-      position: relative;
-      overflow: hidden;
-    }
-    .plate-reveal img {
-      clip-path: inset(0 0 100% 0);
-      transform: scale(1.12);
-      transition: clip-path 1.4s var(--ease-out-expo) var(--delay, 0ms), transform 1.4s var(--ease-out-expo) var(--delay, 0ms);
-    }
-    .plate-reveal.in-view img {
-      clip-path: inset(0 0 0% 0);
-      transform: scale(1);
-    }
-
-    .draw-x {
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 1.6s var(--ease-out-expo) var(--delay, 0ms);
-    }
-    .draw-x.in-view {
-      transform: scaleX(1);
-    }
-    .draw-y {
-      transform: scaleY(0);
-      transform-origin: top center;
-      transition: transform 1.6s var(--ease-out-expo) var(--delay, 0ms);
-    }
-    .draw-y.in-view {
-      transform: scaleY(1);
-    }
-
-    /* ── Mobile Drawer Bar Transforms ── */
-    #mobile-menu-btn .ham-bar {
-      transition: transform 350ms var(--ease-out-expo), opacity 250ms ease;
-      transform-origin: center;
-    }
-    #mobile-menu-btn.active .ham-bar:nth-child(1) {
-      transform: translateY(4px) rotate(45deg);
-    }
-    #mobile-menu-btn.active .ham-bar:nth-child(2) {
-      transform: translateY(-4px) rotate(-45deg);
-    }
-
-    /* ── Radial Dock Transitions ── */
-    .dock-item {
-      opacity: 0;
-      transform: translate(0, 0) scale(0.65);
-      pointer-events: none;
-      transition: transform 420ms var(--dock-spring), opacity 260ms var(--ease-out-quart);
-    }
-    .dock-open .dock-item {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1);
-    }
-
-    /* ── Reduced Motion Fallbacks ── */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .hero-line,
-      .hero-fade,
-      .hero-image,
-      .reveal,
-      .plate-reveal,
-      .plate-reveal img,
-      .draw-x,
-      .draw-y {
-        opacity: 1 !important;
-        transform: none !important;
-        clip-path: none !important;
-      }
-    }
-  </style>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="main.js"></script>
 </head>
 
 <body class="min-h-screen bg-background text-ink overflow-x-hidden w-full selection:bg-primary-tint selection:text-primary">
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTION 1 — UNIFIED COLLAPSING FIXED HEADER & PORTALS DROPDOWN
+     SECTION 1 — UNIFIED COLLAPSING FIXED HEADER & MULTI-DROPDOWN NAV
 ═══════════════════════════════════════════════════════════════ -->
 <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 bg-sand/95 backdrop-blur-xs border-b border-border/50">
 
@@ -510,9 +32,13 @@
   <div id="utility-bar" class="utility-strip hidden lg:block border-b border-border/80">
     <div class="editorial-container flex items-center justify-between h-9 gap-6 text-xs text-ink-muted">
       <p class="truncate font-medium">
-        Admissions open for Pre-Nursery to Class XII · Office hours: 09:00 AM – 04:00 PM
+        CBSE Affiliated · Senior Secondary Upto +2 · Est. 2002
       </p>
       <div class="flex items-center gap-4 flex-shrink-0">
+        <a href="about.html#disclosure" class="hover:text-primary transition-colors font-medium">CBSE Disclosure</a>
+        <span class="w-px h-3 bg-border" aria-hidden="true"></span>
+        <a href="#contact" class="hover:text-primary transition-colors font-medium">Contact</a>
+        <span class="w-px h-3 bg-border" aria-hidden="true"></span>
         <a href="tel:+918404900550" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
           <svg class="w-3.5 h-3.5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
           <span class="font-medium">+91 8404900550</span>
@@ -530,7 +56,7 @@
   <div class="editorial-container h-[4.25rem] lg:h-[4.5rem] flex items-center justify-between gap-4">
 
     <!-- Brand Unit -->
-    <a href="#home" class="flex items-center gap-3 min-w-0 group">
+    <a href="index.html" class="flex items-center gap-3 min-w-0 group">
       <div class="w-12 h-10 lg:w-14 lg:h-11 rounded-sm flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]">
         <img src="assets/images/school/sjps-logo.png"
              alt="St. Joseph Public School Official Crest — Duty, Discipline, Devotion"
@@ -541,53 +67,144 @@
         <span class="font-display text-base sm:text-lg font-extrabold text-ink tracking-tight block truncate leading-tight">
           St. Joseph Public School
         </span>
-        <span class="text-[11px] text-ink-muted font-medium block truncate mt-0.5">
-          Begusarai · CBSE Aff. 330225
+        <span class="text-[10px] sm:text-[11px] text-ink-muted font-semibold tracking-wider uppercase block truncate mt-0.5">
+          KALI NAGAR, BEGUSARAI · CBSE #330225
         </span>
       </div>
     </a>
 
-    <!-- Desktop Primary Navigation + Portals Dropdown -->
-    <nav class="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Primary Navigation">
-      <a href="#home"       class="nav-link active">Home</a>
-      <a href="#about"      class="nav-link">About Us</a>
-      <a href="#admission"  class="nav-link">Admissions</a>
-      <a href="#guidelines" class="nav-link">Guidelines</a>
-      <a href="#gallery"    class="nav-link">Gallery</a>
-      <a href="#contact"    class="nav-link">Contact</a>
+    <!-- Desktop Multi-Page Navigation (6 Items) -->
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary Navigation">
 
-      <!-- Interactive Portals Dropdown -->
-      <div class="relative" id="portals-dropdown-wrap">
-        <button id="portals-btn" type="button" class="nav-link" aria-expanded="false" aria-controls="portals-menu">
-          <span>Portals</span>
-          <svg class="w-3.5 h-3.5 transition-transform duration-300" id="portals-caret" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+      <!-- 1. About Dropdown -->
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-about-menu">
+          <span>About</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
         </button>
-        <div id="portals-menu" class="hidden absolute right-0 top-full mt-3 w-64 bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)] z-50">
-          <div class="px-3 py-1.5 label text-ink-faint text-[10px] border-b border-border mb-1">Academic Portals</div>
-          <a href="#toppers" class="portal-item flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-surface-muted hover:text-primary transition-colors">
-            <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
-            <span>Our Toppers</span>
-          </a>
-          <a href="#econtent" class="portal-item flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-surface-muted hover:text-primary transition-colors">
-            <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-            <span>E-Content</span>
-          </a>
-          <a href="#downloads" class="portal-item flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-surface-muted hover:text-primary transition-colors">
-            <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-            <span>Downloads</span>
-          </a>
-          <a href="#disclosure" class="portal-item flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-surface-muted hover:text-primary transition-colors border-t border-border mt-1 pt-2.5">
-            <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-            <span>Mandatory Disclosure</span>
-          </a>
+        <div id="nav-about-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="about.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Our School</div>
+              <div class="text-xs text-ink-muted mt-0.5">Story, milestones and affiliation</div>
+            </a>
+            <a href="about.html#vision" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Mission &amp; Vision</div>
+              <div class="text-xs text-ink-muted mt-0.5">What we aim for, and our motto</div>
+            </a>
+            <a href="about.html#leadership" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Leadership</div>
+              <div class="text-xs text-ink-muted mt-0.5">Chairman's message and guidance</div>
+            </a>
+            <a href="about.html#careers" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Faculty &amp; Careers</div>
+              <div class="text-xs text-ink-muted mt-0.5">Teachers and open positions</div>
+            </a>
+            <a href="about.html#rules" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">School Rules</div>
+              <div class="text-xs text-ink-muted mt-0.5">Conduct, attendance and guidelines</div>
+            </a>
+            <a href="about.html#disclosure" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors border-t border-border mt-1 pt-2.5 group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Mandatory Disclosure</div>
+              <div class="text-xs text-ink-muted mt-0.5">CBSE public disclosure details</div>
+            </a>
+          </div>
         </div>
       </div>
+
+      <!-- 2. Academics Dropdown -->
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-academics-menu">
+          <span>Academics</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-academics-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="academics.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Curriculum</div>
+              <div class="text-xs text-ink-muted mt-0.5">Pre-Nursery to Class XII, CBSE</div>
+            </a>
+            <a href="academics.html#stages" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Academic Session</div>
+              <div class="text-xs text-ink-muted mt-0.5">April to March terms and examinations</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Campus Dropdown -->
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-campus-menu">
+          <span>Campus</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-campus-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="campus.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Facilities</div>
+              <div class="text-xs text-ink-muted mt-0.5">Academic block, auditorium and grounds</div>
+            </a>
+            <a href="index.html#gallery" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Campus Gallery</div>
+              <div class="text-xs text-ink-muted mt-0.5">School events and video showcase</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Students Dropdown -->
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-students-menu">
+          <span>Students</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-students-menu" class="nav-dropdown-panel absolute left-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="students.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Student Life</div>
+              <div class="text-xs text-ink-muted mt-0.5">Sports, yoga, arts, clubs and events</div>
+            </a>
+            <a href="students.html#achievements" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Achievements &amp; Toppers</div>
+              <div class="text-xs text-ink-muted mt-0.5">CBSE board toppers and medalists</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. News & Events (Direct Link) -->
+      <a href="news.html" class="nav-link">News &amp; Events</a>
+
+      <!-- 6. Admissions Dropdown -->
+      <div class="relative nav-dropdown">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-admissions-menu">
+          <span>Admissions</span>
+          <svg class="dropdown-caret w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="nav-admissions-menu" class="nav-dropdown-panel absolute right-0 top-full pt-3 w-72 z-50">
+          <div class="bg-background border border-border rounded-md p-2 shadow-[0_18px_40px_-24px_var(--color-primary-deep)]">
+            <a href="admissions.html" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Admission Process</div>
+              <div class="text-xs text-ink-muted mt-0.5">Steps, documents and eligibility</div>
+            </a>
+            <a href="admissions.html#criteria" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Entrance &amp; Age Criteria</div>
+              <div class="text-xs text-ink-muted mt-0.5">Class-wise age and assessment norms</div>
+            </a>
+            <a href="admissions.html#enquire" class="block px-3 py-2.5 rounded-sm hover:bg-surface-muted transition-colors border-t border-border mt-1 pt-2.5 group">
+              <div class="text-sm font-semibold text-ink group-hover:text-primary">Enquire Now</div>
+              <div class="text-xs text-ink-muted mt-0.5">Ask the admissions office</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
     </nav>
 
     <!-- Desktop Primary Action -->
     <div class="hidden lg:flex items-center flex-shrink-0">
-      <a href="#admission" class="btn-editorial btn-editorial-primary hover:bg-accent hover:border-accent min-h-[2.5rem] px-4 text-sm">
-        <span>Online Admission</span>
+      <a href="admissions.html#enquire" class="btn-editorial btn-editorial-primary hover:bg-accent hover:border-accent min-h-[2.5rem] px-4 text-sm">
+        <span>Enquire Now</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -613,7 +230,7 @@
 
   <!-- Drawer Top Header -->
   <div class="editorial-container h-[4.25rem] flex items-center justify-between border-b border-white/15 flex-shrink-0">
-    <a href="#home" class="drawer-link flex items-center gap-3 min-w-0">
+    <a href="index.html" class="drawer-link flex items-center gap-3 min-w-0">
       <div class="w-12 h-10 rounded-sm bg-on-primary p-1 flex items-center justify-center flex-shrink-0 ring-1 ring-accent/40">
         <img src="assets/images/school/sjps-logo.png"
              alt="St. Joseph Public School Official Crest"
@@ -622,7 +239,7 @@
       </div>
       <div class="min-w-0">
         <span class="font-display text-base font-extrabold text-on-primary block truncate leading-tight">St. Joseph Public School</span>
-        <span class="text-[11px] text-on-primary-muted block truncate">Begusarai · CBSE Aff. 330225</span>
+        <span class="text-[11px] text-on-primary-muted block truncate">Kali Nagar, Begusarai · CBSE #330225</span>
       </div>
     </a>
 
@@ -631,54 +248,94 @@
     </button>
   </div>
 
-  <!-- Drawer Main Links & Actions -->
+  <!-- Drawer Main Accordion Links & Actions -->
   <div class="editorial-container py-8 flex-1 flex flex-col justify-between gap-8">
     <div>
       <div class="label text-on-primary-muted mb-3">Navigation</div>
-      <nav class="divide-y divide-white/15 border-y border-white/15">
-        <a href="#home"       class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>Home</span><span class="text-lg opacity-70">→</span></a>
-        <a href="#about"      class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>About Us</span><span class="text-lg opacity-70">→</span></a>
-        <a href="#admission"  class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>Admissions</span><span class="text-lg opacity-70">→</span></a>
-        <a href="#guidelines" class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>Guidelines</span><span class="text-lg opacity-70">→</span></a>
-        <a href="#gallery"    class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>Gallery</span><span class="text-lg opacity-70">→</span></a>
-        <a href="#contact"    class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors"><span>Contact</span><span class="text-lg opacity-70">→</span></a>
+      <nav class="divide-y divide-white/15 border-y border-white/15" aria-label="Mobile Navigation">
+
+        <!-- About Accordion -->
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-about" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>About</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-about" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="about.html" class="drawer-link block py-1 hover:text-on-primary">Our School</a>
+            <a href="about.html#vision" class="drawer-link block py-1 hover:text-on-primary">Mission &amp; Vision</a>
+            <a href="about.html#leadership" class="drawer-link block py-1 hover:text-on-primary">Leadership</a>
+            <a href="about.html#careers" class="drawer-link block py-1 hover:text-on-primary">Faculty &amp; Careers</a>
+            <a href="about.html#rules" class="drawer-link block py-1 hover:text-on-primary">School Rules</a>
+            <a href="about.html#disclosure" class="drawer-link block py-1 hover:text-on-primary">Mandatory Disclosure</a>
+          </div>
+        </div>
+
+        <!-- Academics Accordion -->
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-academics" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Academics</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-academics" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="academics.html" class="drawer-link block py-1 hover:text-on-primary">Curriculum</a>
+            <a href="academics.html#stages" class="drawer-link block py-1 hover:text-on-primary">Academic Session</a>
+          </div>
+        </div>
+
+        <!-- Campus Accordion -->
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-campus" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Campus</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-campus" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="campus.html" class="drawer-link block py-1 hover:text-on-primary">Facilities</a>
+            <a href="index.html#gallery" class="drawer-link block py-1 hover:text-on-primary">Campus Gallery</a>
+          </div>
+        </div>
+
+        <!-- Students Accordion -->
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-students" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Students</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-students" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="students.html" class="drawer-link block py-1 hover:text-on-primary">Student Life</a>
+            <a href="students.html#achievements" class="drawer-link block py-1 hover:text-on-primary">Achievements &amp; Toppers</a>
+          </div>
+        </div>
+
+        <!-- News & Events Direct Link -->
+        <a href="news.html" class="drawer-link flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary hover:text-on-primary-muted transition-colors">
+          <span>News &amp; Events</span>
+          <span class="text-lg opacity-70">→</span>
+        </a>
+
+        <!-- Admissions Accordion -->
+        <div>
+          <button type="button" data-accordion-btn aria-expanded="false" aria-controls="mob-acc-admissions" class="w-full flex items-center justify-between py-4 font-display text-2xl sm:text-3xl font-bold text-on-primary text-left">
+            <span>Admissions</span>
+            <svg data-accordion-caret class="w-5 h-5 opacity-80 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-acc-admissions" class="hidden pb-4 pl-2 space-y-2.5 text-base text-on-primary-muted">
+            <a href="admissions.html" class="drawer-link block py-1 hover:text-on-primary">Admission Process</a>
+            <a href="admissions.html#criteria" class="drawer-link block py-1 hover:text-on-primary">Entrance &amp; Age Criteria</a>
+            <a href="admissions.html#enquire" class="drawer-link block py-1 hover:text-on-primary">Enquire Now</a>
+          </div>
+        </div>
+
       </nav>
 
       <!-- Dual Side-by-Side CTAs -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
-        <a href="#admission" class="drawer-link btn-editorial btn-editorial-paper text-sm w-full">
-          <span>Apply for Admission 2026-27</span>
+        <a href="admissions.html#enquire" class="drawer-link btn-editorial btn-editorial-paper text-sm w-full">
+          <span>Enquire Now</span>
+          <span aria-hidden="true">→</span>
         </a>
         <a href="tel:+918404900550" class="drawer-link btn-editorial btn-editorial-cloth-outline text-sm w-full">
           <span>Call Office</span>
         </a>
-      </div>
-
-      <!-- 4 Portal Links -->
-      <div class="mt-8">
-        <div class="label text-on-primary-muted mb-3">Student &amp; Academic Portals</div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <a href="#toppers" class="drawer-link p-3.5 rounded-sm border border-white/15 bg-primary-dark/40 hover:bg-primary-dark/80 transition-colors">
-            <svg class="w-4 h-4 text-on-primary-muted mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497"/></svg>
-            <div class="text-sm font-semibold text-on-primary">Our Toppers</div>
-            <div class="text-[11px] text-on-primary-muted mt-0.5">Merit list</div>
-          </a>
-          <a href="#econtent" class="drawer-link p-3.5 rounded-sm border border-white/15 bg-primary-dark/40 hover:bg-primary-dark/80 transition-colors">
-            <svg class="w-4 h-4 text-on-primary-muted mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-            <div class="text-sm font-semibold text-on-primary">E-Content</div>
-            <div class="text-[11px] text-on-primary-muted mt-0.5">Study material</div>
-          </a>
-          <a href="#downloads" class="drawer-link p-3.5 rounded-sm border border-white/15 bg-primary-dark/40 hover:bg-primary-dark/80 transition-colors">
-            <svg class="w-4 h-4 text-on-primary-muted mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-            <div class="text-sm font-semibold text-on-primary">Downloads</div>
-            <div class="text-[11px] text-on-primary-muted mt-0.5">Forms &amp; syllabus</div>
-          </a>
-          <a href="#disclosure" class="drawer-link p-3.5 rounded-sm border border-white/15 bg-primary-dark/40 hover:bg-primary-dark/80 transition-colors">
-            <svg class="w-4 h-4 text-on-primary-muted mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-            <div class="text-sm font-semibold text-on-primary">Mandatory Disclosure</div>
-            <div class="text-[11px] text-on-primary-muted mt-0.5">CBSE mandatory</div>
-          </a>
-        </div>
       </div>
     </div>
 
@@ -686,10 +343,11 @@
     <div class="pt-6 border-t border-white/15 space-y-2 text-xs text-on-primary-muted">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span>Office: 09:00 AM – 04:00 PM (Mon–Sat)</span>
-        <span>Behind G.D. College, Begusarai</span>
+        <span>Behind G.D. College, Kali Nagar, Begusarai</span>
       </div>
       <div class="flex flex-wrap items-center gap-4 pt-1 text-on-primary font-medium">
         <a href="tel:+918404900550" class="hover:underline">+91 8404900550</a>
+        <a href="tel:+918405850605" class="hover:underline">+91 8405850605</a>
         <a href="tel:06243247153" class="hover:underline">06243-247153</a>
         <a href="mailto:st.josephpublicschoolbegusarai@gmail.com" class="hover:underline break-all">st.josephpublicschoolbegusarai@gmail.com</a>
       </div>
@@ -727,7 +385,7 @@
 
         <!-- Dual Editorial CTAs (48px height, 4px radius) -->
         <div class="flex flex-wrap items-center gap-3.5 mt-5 hero-fade" style="--delay: 560ms;">
-          <a href="#admission" class="btn-editorial btn-editorial-accent">
+          <a href="admissions.html" class="btn-editorial btn-editorial-accent">
             <span>Begin Admission Process</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -1022,11 +680,11 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 mt-7">
-          <a href="#admission" class="btn-editorial btn-editorial-paper">
+          <a href="admissions.html" class="btn-editorial btn-editorial-paper">
             <span>Online Admission</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#contact" class="btn-editorial btn-editorial-cloth-outline">
+          <a href="admissions.html#enquire" class="btn-editorial btn-editorial-cloth-outline">
             <span>Contact Office</span>
           </a>
         </div>
@@ -1095,7 +753,7 @@
         </div>
       </div>
       <div class="flex-shrink-0">
-        <a href="#contact" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-5 text-sm">
+        <a href="about.html#careers" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-5 text-sm">
           <span>Apply Now</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -1153,7 +811,7 @@
           </p>
         </div>
         <div>
-          <a href="#about" class="ink-link text-sm">
+          <a href="about.html" class="ink-link text-sm">
             <span>Read More</span>
             <span class="ink-arrow" aria-hidden="true">→</span>
           </a>
@@ -1180,7 +838,7 @@
           </p>
         </div>
         <div>
-          <a href="#about" class="ink-link text-sm">
+          <a href="about.html#vision" class="ink-link text-sm">
             <span>Read More</span>
             <span class="ink-arrow" aria-hidden="true">→</span>
           </a>
@@ -1207,7 +865,7 @@
           </p>
         </div>
         <div>
-          <a href="#admission" class="ink-link text-sm">
+          <a href="academics.html" class="ink-link text-sm">
             <span>Read More</span>
             <span class="ink-arrow" aria-hidden="true">→</span>
           </a>
@@ -1234,7 +892,7 @@
           </p>
         </div>
         <div>
-          <a href="#gallery" class="ink-link text-sm">
+          <a href="students.html" class="ink-link text-sm">
             <span>Read More</span>
             <span class="ink-arrow" aria-hidden="true">→</span>
           </a>
@@ -1443,7 +1101,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-on-primary text-lg leading-tight">St. Joseph Public School</h3>
-            <p class="text-on-primary-muted text-xs mt-0.5">Begusarai, Bihar · Est. 2002</p>
+            <p class="text-on-primary-muted text-xs mt-0.5">Kali Nagar, Begusarai · Est. 2002</p>
           </div>
         </div>
 
@@ -1455,11 +1113,13 @@
         <ul class="space-y-2.5 text-sm mb-6">
           <li class="flex items-start gap-2.5 text-on-primary-muted">
             <svg class="w-4 h-4 text-on-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-            <span>Behind G.D. College, Begusarai — 1.5 km from town center</span>
+            <span>Behind G.D. College, Kali Nagar, Begusarai — 1.5 km from town center</span>
           </li>
           <li class="flex items-center gap-2.5 flex-wrap">
             <svg class="w-4 h-4 text-on-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             <a href="tel:+918404900550" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">+91 8404900550</a>
+            <span class="text-on-primary-faint" aria-hidden="true">·</span>
+            <a href="tel:+918405850605" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">+91 8405850605</a>
             <span class="text-on-primary-faint" aria-hidden="true">·</span>
             <a href="tel:06243247153" class="text-on-primary hover:text-on-primary-muted transition-colors font-medium">06243-247153</a>
           </li>
@@ -1473,51 +1133,58 @@
 
         <!-- Outlined Rounded-SM Action Buttons -->
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#admission" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm">
-            <span>Online Admission</span>
+          <a href="admissions.html#enquire" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm">
+            <span>Enquire Now</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#gallery" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm">
-            <span>Video Gallery</span>
+          <a href="admissions.html" class="btn-editorial btn-editorial-cloth-outline min-h-[2.5rem] px-4 text-xs sm:text-sm">
+            <span>Admission Process</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Col 2: Quick Links -->
+      <!-- Col 2: Explore -->
       <div class="col-span-1 lg:col-span-2">
-        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">School</h4>
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Explore</h4>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="#about"     class="text-on-primary-muted hover:text-on-primary transition-colors">About Us</a></li>
-          <li><a href="#admission" class="text-on-primary-muted hover:text-on-primary transition-colors">Admissions</a></li>
-          <li><a href="#admission" class="text-on-primary-muted hover:text-on-primary transition-colors">Curriculum</a></li>
-          <li><a href="#gallery"   class="text-on-primary-muted hover:text-on-primary transition-colors">Gallery</a></li>
+          <li><a href="about.html"     class="text-on-primary-muted hover:text-on-primary transition-colors">Our School</a></li>
+          <li><a href="academics.html" class="text-on-primary-muted hover:text-on-primary transition-colors">Curriculum</a></li>
+          <li><a href="campus.html"    class="text-on-primary-muted hover:text-on-primary transition-colors">Facilities</a></li>
+          <li><a href="students.html"  class="text-on-primary-muted hover:text-on-primary transition-colors">Student Life</a></li>
+          <li><a href="news.html"      class="text-on-primary-muted hover:text-on-primary transition-colors">News &amp; Events</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Academic Portals -->
+      <!-- Col 3: Admissions & Info -->
       <div class="col-span-1 lg:col-span-2">
-        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Portals</h4>
+        <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Information</h4>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="#toppers"    class="text-on-primary-muted hover:text-on-primary transition-colors">Our Toppers</a></li>
-          <li><a href="#econtent"   class="text-on-primary-muted hover:text-on-primary transition-colors">E-Content</a></li>
-          <li><a href="#downloads"  class="text-on-primary-muted hover:text-on-primary transition-colors">Downloads</a></li>
-          <li><a href="#disclosure" class="text-on-primary-muted hover:text-on-primary transition-colors">Mandatory Disclosure</a></li>
+          <li><a href="admissions.html"          class="text-on-primary-muted hover:text-on-primary transition-colors">Admission Process</a></li>
+          <li><a href="admissions.html#criteria" class="text-on-primary-muted hover:text-on-primary transition-colors">Age Criteria</a></li>
+          <li><a href="about.html#leadership"    class="text-on-primary-muted hover:text-on-primary transition-colors">Leadership</a></li>
+          <li><a href="about.html#careers"       class="text-on-primary-muted hover:text-on-primary transition-colors">Faculty &amp; Careers</a></li>
+          <li><a href="about.html#rules"         class="text-on-primary-muted hover:text-on-primary transition-colors">School Rules</a></li>
         </ul>
       </div>
 
       <!-- Col 4: Office Hours & Affiliation -->
-      <div id="downloads" class="col-span-2 lg:col-span-3">
+      <div class="col-span-2 lg:col-span-3">
         <h4 class="label text-on-primary pb-3 mb-4 border-b border-accent/70">Office Hours &amp; Campus</h4>
         <div class="space-y-3 text-sm">
           <div>
             <div class="text-xs text-on-primary-faint uppercase tracking-wider font-semibold">Office Hours</div>
-            <p class="text-on-primary font-medium mt-0.5">Mon – Sat: 9 AM – 4 PM</p>
-            <p class="text-xs text-on-primary-muted mt-0.5">09:00 AM – 04:00 PM (Admissions Desk)</p>
+            <p class="text-on-primary font-medium mt-0.5">Mon – Sat: 09:00 AM – 04:00 PM</p>
+            <p class="text-xs text-on-primary-muted mt-0.5">Admissions &amp; Enquiry Desk</p>
           </div>
           <div class="pt-2 border-t border-white/10">
             <div class="text-xs text-on-primary-faint uppercase tracking-wider font-semibold">Board Affiliation</div>
             <p class="text-on-primary font-medium mt-0.5">CBSE #330225 · Upto +2 Level</p>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex flex-wrap gap-3 text-xs">
+            <a href="index.html#gallery" class="text-on-primary hover:underline">Campus Gallery</a>
+            <span class="text-on-primary-faint" aria-hidden="true">·</span>
+            <a href="about.html#disclosure" class="text-on-primary hover:underline">Mandatory Disclosure</a>
           </div>
         </div>
       </div>
@@ -1525,7 +1192,7 @@
     </div>
 
     <!-- Full-Width Outlined Disclosure / Affiliation Banner Card -->
-    <a id="disclosure" href="#about" class="mt-10 rounded-md border border-white/20 bg-primary-dark/40 hover:bg-primary-dark/70 hover:border-white/35 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 transition-colors group">
+    <a id="disclosure" href="about.html#disclosure" class="mt-10 rounded-md border border-white/20 bg-primary-dark/40 hover:bg-primary-dark/70 hover:border-white/35 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 transition-colors group">
       <div class="flex items-start sm:items-center gap-3">
         <svg class="w-5 h-5 text-on-primary flex-shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
         <span class="text-xs sm:text-sm font-medium text-on-primary leading-relaxed">
@@ -1542,11 +1209,11 @@
     <div class="editorial-container py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs text-on-primary-muted">
       <p>© 2026 St. Joseph Public School. All rights reserved.</p>
       <div class="flex items-center gap-3">
-        <a href="#disclosure" class="hover:text-on-primary transition-colors">Terms</a>
+        <a href="about.html#rules"      class="hover:text-on-primary transition-colors">Rules</a>
         <span class="text-on-primary-faint" aria-hidden="true">·</span>
-        <a href="#disclosure" class="hover:text-on-primary transition-colors">Privacy</a>
+        <a href="about.html#disclosure" class="hover:text-on-primary transition-colors">Disclosure</a>
         <span class="text-on-primary-faint" aria-hidden="true">·</span>
-        <a href="#disclosure" class="hover:text-on-primary transition-colors">Affiliation</a>
+        <a href="admissions.html"       class="hover:text-on-primary transition-colors">Admissions</a>
       </div>
     </div>
   </div>
@@ -1578,10 +1245,10 @@
       <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Email Office</span>
     </a>
 
-    <!-- Radial Action 4: Admissions -->
-    <a href="#admission" style="--tx: -76px; --ty: 24px; transition-delay: 110ms;" class="dock-item dock-nav-link absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Jump to Admissions">
+    <!-- Radial Action 4: Enquire -->
+    <a href="admissions.html#enquire" style="--tx: -76px; --ty: 24px; transition-delay: 110ms;" class="dock-item dock-nav-link absolute inset-0 m-auto w-11 h-11 rounded-full bg-background text-primary border border-border shadow-lg flex items-center justify-center hover:bg-primary-tint group" aria-label="Go to Admission Enquiry">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Admissions</span>
+      <span class="pointer-events-none absolute right-14 bg-scrim text-on-primary text-[11px] font-medium px-2.5 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Enquire Now</span>
     </a>
 
     <!-- Radial Action 5: Back to Top -->
@@ -1598,351 +1265,6 @@
 
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════════════════════════════
-     JAVASCRIPT
-═══════════════════════════════════════════════════════════════ -->
-<script>
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ── 1. Unified Collapsing Header & Portals Dropdown ──────────────
-  const siteHeader   = document.getElementById('site-header');
-  const portalsBtn   = document.getElementById('portals-btn');
-  const portalsMenu  = document.getElementById('portals-menu');
-  const portalsCaret = document.getElementById('portals-caret');
-  const portalsWrap  = document.getElementById('portals-dropdown-wrap');
-
-  function updateHeaderState() {
-    if (!siteHeader) return;
-    if (window.scrollY > 24) {
-      siteHeader.classList.add('is-scrolled');
-    } else {
-      siteHeader.classList.remove('is-scrolled');
-    }
-  }
-  updateHeaderState();
-
-  function setPortalsOpen(open) {
-    if (!portalsMenu || !portalsBtn) return;
-    portalsMenu.classList.toggle('hidden', !open);
-    portalsBtn.setAttribute('aria-expanded', String(open));
-    portalsCaret?.classList.toggle('rotate-180', open);
-  }
-
-  portalsBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isClosed = portalsMenu?.classList.contains('hidden');
-    setPortalsOpen(Boolean(isClosed));
-  });
-
-  document.querySelectorAll('#portals-menu a').forEach(link => {
-    link.addEventListener('click', () => setPortalsOpen(false));
-  });
-
-  document.addEventListener('click', (e) => {
-    if (portalsWrap && !portalsWrap.contains(e.target)) {
-      setPortalsOpen(false);
-    }
-  });
-
-  // ── 2. Full-Screen Burgundy Mobile Drawer ──────────────────────
-  const mobileMenuBtn  = document.getElementById('mobile-menu-btn');
-  const drawerCloseBtn = document.getElementById('drawer-close-btn');
-  const drawer         = document.getElementById('mobile-drawer');
-  const drawerLinks    = document.querySelectorAll('#mobile-drawer .drawer-link');
-  let isDrawerOpen     = false;
-
-  function openMobileDrawer() {
-    isDrawerOpen = true;
-    mobileMenuBtn?.classList.add('active');
-    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
-    drawer?.classList.remove('opacity-0', 'pointer-events-none');
-    drawer?.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('overflow-hidden');
-  }
-
-  function closeMobileDrawer() {
-    isDrawerOpen = false;
-    mobileMenuBtn?.classList.remove('active');
-    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
-    drawer?.classList.add('opacity-0', 'pointer-events-none');
-    drawer?.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('overflow-hidden');
-  }
-
-  mobileMenuBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    isDrawerOpen ? closeMobileDrawer() : openMobileDrawer();
-  });
-  drawerCloseBtn?.addEventListener('click', closeMobileDrawer);
-  drawerLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
-
-  // ── 3. Hero Carousel with Pill Progress ────────────────────────
-  const slides       = document.querySelectorAll('.hero-slide');
-  const progressBars = document.querySelectorAll('.slide-progress-bar span');
-  let currentSlide   = 0;
-  let paused         = prefersReducedMotion;
-  let intervalId     = null;
-  let progressVal    = 0;
-  let progressInterval = null;
-  const DURATION     = 6000;
-  const TICK         = 50;
-
-  function updateProgressBars() {
-    progressBars.forEach((bar, idx) => {
-      if (idx < currentSlide) {
-        bar.style.width = '100%';
-      } else if (idx === currentSlide) {
-        bar.style.width = (paused ? 100 : Math.min(progressVal, 100)) + '%';
-      } else {
-        bar.style.width = '0%';
-      }
-    });
-  }
-
-  function goToSlide(index) {
-    if (!slides.length) return;
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (index + slides.length) % slides.length;
-    slides[currentSlide].classList.add('active');
-    resetProgress();
-  }
-
-  function resetProgress() {
-    progressVal = 0;
-    updateProgressBars();
-    clearInterval(progressInterval);
-    if (!paused) startProgress();
-  }
-
-  function startProgress() {
-    progressInterval = setInterval(() => {
-      progressVal += (TICK / DURATION) * 100;
-      updateProgressBars();
-    }, TICK);
-  }
-
-  function startAutoplay() {
-    clearInterval(intervalId);
-    if (prefersReducedMotion) return;
-    intervalId = setInterval(() => {
-      if (!paused) goToSlide(currentSlide + 1);
-    }, DURATION);
-  }
-
-  const handlePrev = () => {
-    goToSlide(currentSlide - 1);
-    startAutoplay();
-  };
-  const handleNext = () => {
-    goToSlide(currentSlide + 1);
-    startAutoplay();
-  };
-
-  document.getElementById('prev-slide')?.addEventListener('click', handlePrev);
-  document.getElementById('next-slide')?.addEventListener('click', handleNext);
-
-  const heroEl = document.getElementById('hero-section');
-  let touchStartX = 0;
-  if (heroEl) {
-    heroEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    heroEl.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        diff < 0 ? handleNext() : handlePrev();
-      }
-    }, { passive: true });
-  }
-
-  document.getElementById('pause-btn')?.addEventListener('click', () => {
-    paused = !paused;
-    document.getElementById('pause-icon')?.classList.toggle('hidden', paused);
-    document.getElementById('play-icon')?.classList.toggle('hidden', !paused);
-    if (paused) {
-      clearInterval(progressInterval);
-    } else {
-      startProgress();
-    }
-    updateProgressBars();
-  });
-
-  startAutoplay();
-  resetProgress();
-
-  // ── 4. Editorial Scroll Reveal, Plate Reveal, Rule Draw & Counters
-  let countersAnimated = false;
-  function animateCounters() {
-    if (countersAnimated) return;
-    countersAnimated = true;
-    document.querySelectorAll('.stat-counter').forEach(counter => {
-      const target = +counter.getAttribute('data-target');
-      if (!target) return;
-      if (prefersReducedMotion) {
-        counter.textContent = target;
-        return;
-      }
-      const duration = 1400;
-      const startTime = performance.now();
-      function updateNumber(currentTime) {
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        counter.textContent = Math.floor(eased * target);
-        if (progress < 1) {
-          requestAnimationFrame(updateNumber);
-        } else {
-          counter.textContent = target;
-        }
-      }
-      requestAnimationFrame(updateNumber);
-    });
-  }
-
-  const editorialTargets = Array.from(document.querySelectorAll('.reveal, .plate-reveal, .draw-x, .draw-y'));
-  function revealElement(el) {
-    if (!el || el.classList.contains('in-view')) return;
-    el.classList.add('in-view');
-    if (el.id === 'stats-strip' || el.querySelector('.stat-counter')) {
-      animateCounters();
-    }
-  }
-
-  function checkVisibleEditorialTargets() {
-    const triggerBottom = window.innerHeight * 0.96;
-    editorialTargets.forEach(el => {
-      if (el.classList.contains('in-view')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= triggerBottom && rect.bottom >= 0) {
-        revealElement(el);
-      }
-    });
-  }
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    editorialTargets.forEach(revealElement);
-    animateCounters();
-  } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          revealElement(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
-
-    editorialTargets.forEach(el => revealObserver.observe(el));
-    window.addEventListener('scroll', checkVisibleEditorialTargets, { passive: true });
-    checkVisibleEditorialTargets();
-  }
-
-  // ── 5. Right-Edge Scroll-Spy Bookmark Ribbon & Nav Active State ─
-  const spySections = ['home', 'about', 'admission', 'leadership', 'gallery', 'contact'];
-  const spyTicks    = document.querySelectorAll('.spy-tick');
-  const navLinks    = document.querySelectorAll('#site-header nav > a.nav-link');
-  const ribbonFill  = document.getElementById('bookmark-ribbon-fill');
-
-  function updateScrollSpy() {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPct = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 12), 100) : 12;
-    if (ribbonFill) ribbonFill.style.height = scrollPct.toFixed(1) + '%';
-
-    let activeId = 'home';
-    const offset = window.scrollY + window.innerHeight * 0.32;
-    spySections.forEach(id => {
-      const targetEl = id === 'home' ? document.getElementById('hero-section') : document.getElementById(id);
-      if (targetEl && targetEl.offsetTop <= offset) {
-        activeId = id;
-      }
-    });
-
-    spyTicks.forEach(tick => {
-      const isMatch = tick.getAttribute('data-spy-target') === activeId;
-      tick.classList.toggle('text-accent', isMatch);
-      tick.classList.toggle('text-ink-faint', !isMatch);
-      const labelEl = tick.querySelector('.spy-label');
-      const lineEl  = tick.querySelector('.spy-line');
-      if (labelEl) {
-        labelEl.classList.toggle('text-accent', isMatch);
-        labelEl.classList.toggle('border-accent/40', isMatch);
-      }
-      if (lineEl) {
-        lineEl.classList.toggle('w-5', isMatch);
-        lineEl.classList.toggle('w-3', !isMatch);
-        lineEl.classList.toggle('h-[2px]', isMatch);
-        lineEl.classList.toggle('h-[1px]', !isMatch);
-      }
-    });
-
-    navLinks.forEach(link => {
-      const hrefId = link.getAttribute('href')?.replace('#', '');
-      link.classList.toggle('active', hrefId === activeId);
-    });
-  }
-  updateScrollSpy();
-
-  window.addEventListener('scroll', () => {
-    updateHeaderState();
-    updateScrollSpy();
-  }, { passive: true });
-
-  // ── 6. Bottom-Right Radial Contact Dock ────────────────────────
-  const radialDock    = document.getElementById('radial-dock');
-  const dockToggleBtn = document.getElementById('dock-toggle-btn');
-  const dockScrim     = document.getElementById('dock-scrim');
-  const dockIconOpen  = document.getElementById('dock-icon-open');
-  const dockIconClose = document.getElementById('dock-icon-close');
-  let isDockOpen      = false;
-
-  function setDockOpen(open) {
-    isDockOpen = open;
-    radialDock?.classList.toggle('dock-open', open);
-    dockToggleBtn?.setAttribute('aria-expanded', String(open));
-    dockIconOpen?.classList.toggle('hidden', open);
-    dockIconClose?.classList.toggle('hidden', !open);
-    dockScrim?.classList.toggle('opacity-0', !open);
-    dockScrim?.classList.toggle('pointer-events-none', !open);
-    dockScrim?.classList.toggle('opacity-100', open);
-    dockScrim?.classList.toggle('pointer-events-auto', open);
-  }
-
-  dockToggleBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setDockOpen(!isDockOpen);
-  });
-  dockScrim?.addEventListener('click', () => setDockOpen(false));
-  document.querySelectorAll('#radial-dock .dock-nav-link').forEach(link => {
-    link.addEventListener('click', () => setDockOpen(false));
-  });
-
-  // ── 7. Video Modal ─────────────────────────────────────────────
-  const videoModal = document.getElementById('video-modal');
-  const modalTitle = document.getElementById('modal-title');
-  function openVideoModal(title) {
-    if (!videoModal || !modalTitle) return;
-    modalTitle.textContent = title;
-    videoModal.classList.remove('hidden');
-    videoModal.classList.add('flex');
-  }
-  function closeVideoModal() {
-    if (!videoModal) return;
-    videoModal.classList.add('hidden');
-    videoModal.classList.remove('flex');
-  }
-  videoModal?.addEventListener('click', (e) => {
-    if (e.target === videoModal) closeVideoModal();
-  });
-
-  // Global Escape handler across drawer, dropdown, dock, and modal
-  window.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (isDrawerOpen) closeMobileDrawer();
-    if (isDockOpen) setDockOpen(false);
-    setPortalsOpen(false);
-    if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
-  });
-</script>
 
 </body>
 </html>
