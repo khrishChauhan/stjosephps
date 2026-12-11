@@ -408,9 +408,129 @@
     enquiryForm?.classList.remove('hidden');
   });
 
+  // ── 11. First-Visit Admissions Modal Popup (Delayed 6.5s) ──────────
+  const POPUP_STORAGE_KEY = 'sjps_admissions_popup_seen';
+  let admissionsPopupEl = null;
+  let isAdmissionsPopupOpen = false;
+
+  function hasSeenAdmissionsPopup() {
+    try {
+      return window.localStorage.getItem(POPUP_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function markAdmissionsPopupSeen() {
+    try {
+      window.localStorage.setItem(POPUP_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }
+
+  function closeAdmissionsPopup() {
+    if (!admissionsPopupEl || !isAdmissionsPopupOpen) return;
+    isAdmissionsPopupOpen = false;
+    admissionsPopupEl.classList.remove('is-open');
+    admissionsPopupEl.setAttribute('aria-hidden', 'true');
+    if (!isDrawerOpen) {
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  function buildAdmissionsPopup() {
+    const wrapper = document.createElement('div');
+    wrapper.id = 'admissions-popup';
+    wrapper.className = 'fixed inset-0 z-[70] bg-scrim/65 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6';
+    wrapper.setAttribute('role', 'dialog');
+    wrapper.setAttribute('aria-modal', 'true');
+    wrapper.setAttribute('aria-labelledby', 'admissions-popup-title');
+    wrapper.setAttribute('aria-hidden', 'true');
+
+    wrapper.innerHTML = `
+      <div id="admissions-popup-card" class="relative w-full max-w-[34rem] cloth rounded-md border border-white/20 shadow-[0_32px_80px_-24px_var(--color-primary-deep)] overflow-hidden p-7 sm:p-10">
+        <img src="assets/images/school/sjps-logo.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-12 -top-4 w-72 sm:w-80 opacity-[0.06] mix-blend-screen invert grayscale" />
+
+        <div class="relative z-10 flex items-start justify-between gap-4">
+          <div class="label text-on-primary-muted tracking-[0.16em] pt-1">Admissions 2027–28</div>
+          <button id="admissions-popup-close" type="button" class="w-10 h-10 rounded-sm border border-white/60 text-on-primary flex items-center justify-center hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent transition-colors flex-shrink-0" aria-label="Close admissions popup">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="relative z-10 mt-1">
+          <h2 id="admissions-popup-title" class="font-display text-3xl sm:text-[2.25rem] font-extrabold text-on-primary tracking-tight leading-[1.08]">
+            Admissions are open.
+          </h2>
+          <p class="mt-4 text-sm sm:text-[15px] text-on-primary-muted leading-relaxed max-w-md">
+            Admissions for the 2027–28 session are open from Pre-Nursery to Class XII. Ask us about classes, seats and streams, or come and see our Begusarai campus for yourself.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 mt-7">
+            <a href="admissions.html#enquire" class="admissions-popup-action btn-editorial btn-editorial-paper text-sm">
+              <span>Enquire Now</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="admissions.html#how-to-apply" class="admissions-popup-action btn-editorial btn-editorial-cloth-outline text-sm">
+              <span>Book a campus visit</span>
+            </a>
+          </div>
+
+          <div class="border-t border-white/20 mt-7 pt-6">
+            <div class="label text-on-primary-muted text-[11px] tracking-[0.16em] mb-3">Call the Admissions Office</div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm sm:text-base font-display font-bold text-on-primary">
+              <a href="tel:+918404900550" class="admissions-popup-action inline-flex items-center gap-2 hover:text-on-primary-muted transition-colors">
+                <svg class="w-4 h-4 text-on-primary-muted flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span>+91 8404900550</span>
+              </a>
+              <a href="tel:+918404900553" class="admissions-popup-action inline-flex items-center gap-2 hover:text-on-primary-muted transition-colors">
+                <svg class="w-4 h-4 text-on-primary-muted flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span>+91 8404900553</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    wrapper.addEventListener('click', (e) => {
+      if (e.target === wrapper) closeAdmissionsPopup();
+    });
+    wrapper.querySelector('#admissions-popup-close')?.addEventListener('click', closeAdmissionsPopup);
+    wrapper.querySelectorAll('.admissions-popup-action').forEach((el) => {
+      el.addEventListener('click', closeAdmissionsPopup);
+    });
+
+    document.body.appendChild(wrapper);
+    return wrapper;
+  }
+
+  function showAdmissionsPopup() {
+    if (isDrawerOpen || isDockOpen) {
+      window.setTimeout(showAdmissionsPopup, 1500);
+      return;
+    }
+    if (!admissionsPopupEl) {
+      admissionsPopupEl = buildAdmissionsPopup();
+    }
+    markAdmissionsPopupSeen();
+    isAdmissionsPopupOpen = true;
+    admissionsPopupEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('overflow-hidden');
+    requestAnimationFrame(() => {
+      admissionsPopupEl?.classList.add('is-open');
+    });
+  }
+
+  if (!hasSeenAdmissionsPopup()) {
+    window.setTimeout(showAdmissionsPopup, 6500);
+  }
+
   // Global Escape handler
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (isAdmissionsPopupOpen) closeAdmissionsPopup();
     if (isDrawerOpen) closeMobileDrawer();
     if (isDockOpen) setDockOpen(false);
     closeAllDropdowns();
