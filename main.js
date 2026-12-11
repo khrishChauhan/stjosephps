@@ -408,14 +408,20 @@
     enquiryForm?.classList.remove('hidden');
   });
 
-  // ── 11. First-Visit Admissions Modal Popup (Delayed 6.5s) ──────────
+  // ── 11. Per-Tab Admissions Modal Popup (Delayed 10s) ──────────────────
   const POPUP_STORAGE_KEY = 'sjps_admissions_popup_seen';
   let admissionsPopupEl = null;
   let isAdmissionsPopupOpen = false;
 
+  try {
+    window.localStorage.removeItem(POPUP_STORAGE_KEY);
+  } catch {
+    // Clean up legacy localStorage flag if restricted
+  }
+
   function hasSeenAdmissionsPopup() {
     try {
-      return window.localStorage.getItem(POPUP_STORAGE_KEY) === '1';
+      return window.sessionStorage.getItem(POPUP_STORAGE_KEY) === '1';
     } catch {
       return false;
     }
@@ -423,7 +429,7 @@
 
   function markAdmissionsPopupSeen() {
     try {
-      window.localStorage.setItem(POPUP_STORAGE_KEY, '1');
+      window.sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
     } catch {
       // Ignore storage errors in restricted browsing modes
     }
@@ -524,7 +530,7 @@
   }
 
   if (!hasSeenAdmissionsPopup()) {
-    window.setTimeout(showAdmissionsPopup, 6500);
+    window.setTimeout(showAdmissionsPopup, 10000);
   }
 
   // Global Escape handler
