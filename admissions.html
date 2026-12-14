@@ -633,20 +633,25 @@
           Share your child's details below and our Begusarai admissions desk will reach out with seat availability and office appointment times.
         </p>
 
-        <form id="admissions-enquiry-form" class="space-y-5" novalidate>
+        <form id="admissions-enquiry-form" action="https://formsubmit.co/st.josephpublicschoolbegusarai@gmail.com" method="POST" class="space-y-5" novalidate>
+          <!-- FormSubmit Configuration -->
+          <input type="hidden" name="_subject" value="New Admission / Office Enquiry — St. Joseph Public School" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
           <div>
             <span class="label text-ink block mb-2.5">Enquiry Type</span>
             <div class="flex flex-wrap gap-3">
               <label class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-border bg-sand text-sm font-medium text-ink cursor-pointer">
-                <input type="radio" name="enquiry_type" value="New Admission 2027-28" checked class="accent-[#123A91]" />
+                <input type="radio" name="Enquiry Type" value="New Admission 2027-28" checked class="accent-[#123A91]" />
                 <span>New Admission 2027–28</span>
               </label>
               <label class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-border bg-background text-sm font-medium text-ink cursor-pointer">
-                <input type="radio" name="enquiry_type" value="Senior Secondary (+2)" class="accent-[#123A91]" />
+                <input type="radio" name="Enquiry Type" value="Senior Secondary (+2)" class="accent-[#123A91]" />
                 <span>Senior Secondary (+2)</span>
               </label>
               <label class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-border bg-background text-sm font-medium text-ink cursor-pointer">
-                <input type="radio" name="enquiry_type" value="Faculty / Career Enquiry" class="accent-[#123A91]" />
+                <input type="radio" name="Enquiry Type" value="Faculty / Career Enquiry" class="accent-[#123A91]" />
                 <span>Career / Office Enquiry</span>
               </label>
             </div>
@@ -655,12 +660,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="parent-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Parent / Applicant Name *</label>
-              <input id="parent-name" type="text" required placeholder="e.g. Rajesh Kumar"
+              <input id="parent-name" name="Parent Name" type="text" required placeholder="e.g. Rajesh Kumar"
                      class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary" />
             </div>
             <div>
               <label for="mobile-number" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Mobile Number *</label>
-              <input id="mobile-number" type="tel" required placeholder="+91 98XXXXXXXX"
+              <input id="mobile-number" name="Mobile Number" type="tel" required placeholder="+91 98XXXXXXXX"
                      class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary" />
             </div>
           </div>
@@ -668,19 +673,19 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="parent-email" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Email Address</label>
-              <input id="parent-email" type="email" placeholder="parent@example.com"
+              <input id="parent-email" name="email" type="email" placeholder="parent@example.com"
                      class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary" />
             </div>
             <div>
               <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Student Full Name</label>
-              <input id="student-name" type="text" placeholder="Student name"
+              <input id="student-name" name="Student Name" type="text" placeholder="Student name"
                      class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary" />
             </div>
           </div>
 
           <div>
             <label for="applying-class" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Applying For Class *</label>
-            <select id="applying-class" required
+            <select id="applying-class" name="Applying For Class" required
                     class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary">
               <option value="">Select Class / Wing</option>
               <option value="Pre-Nursery / Nursery / KG">Pre-Nursery / LKG / UKG</option>
@@ -694,12 +699,14 @@
 
           <div>
             <label for="enquiry-message" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Message / Questions</label>
-            <textarea id="enquiry-message" rows="4" placeholder="Share preferred visit date, previous school details, or any question..."
+            <textarea id="enquiry-message" name="Message" rows="4" placeholder="Share preferred visit date, previous school details, or any question..."
                       class="w-full px-4 py-3 rounded-sm border border-border bg-background text-sm text-ink focus:outline-none focus:border-primary"></textarea>
           </div>
 
-          <button type="submit" class="btn-editorial btn-editorial-accent w-full sm:w-auto">
-            <span>Submit Admission Enquiry</span>
+          <div id="enquiry-error" role="alert" class="hidden rounded-sm border border-accent/40 bg-accent-tint px-4 py-3 text-xs sm:text-sm text-ink leading-relaxed"></div>
+
+          <button id="enquiry-submit-btn" type="submit" class="btn-editorial btn-editorial-accent w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="enquiry-submit-label">Submit Admission Enquiry</span>
             <span aria-hidden="true">→</span>
           </button>
         </form>

@@ -381,29 +381,70 @@
     });
   }
 
-  // ── 10. Admissions Enquiry Form Feedback (admissions.html) ──────────
+  // ── 10. Admissions Enquiry Form via FormSubmit (admissions.html) ─────
+  const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/st.josephpublicschoolbegusarai@gmail.com';
   const enquiryForm    = document.getElementById('admissions-enquiry-form');
   const enquirySuccess = document.getElementById('enquiry-confirmation');
+  const enquiryError   = document.getElementById('enquiry-error');
+  const submitBtn      = document.getElementById('enquiry-submit-btn');
+  const submitLabel    = document.getElementById('enquiry-submit-label');
 
-  enquiryForm?.addEventListener('submit', (e) => {
+  enquiryForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!enquiryForm.checkValidity()) {
       enquiryForm.reportValidity();
       return;
     }
+
     const parentName = document.getElementById('parent-name')?.value?.trim() || 'Parent';
     const classLevel = document.getElementById('applying-class')?.value || 'selected class';
     const summaryEl  = document.getElementById('enquiry-confirmation-text');
-    if (summaryEl) {
-      summaryEl.textContent = `Thank you, ${parentName}. Your enquiry for ${classLevel} has been recorded. Our Admissions Office will contact you during office hours (09:00 AM – 04:00 PM, Mon–Sat), or reach us directly at +91 8404900550.`;
+
+    enquiryError?.classList.add('hidden');
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending Enquiry...';
+
+    try {
+      const formData = new FormData(enquiryForm);
+      const response = await fetch(FORMSUBMIT_AJAX_URL, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      const result = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && (result.success === true || result.success === 'true');
+
+      if (isSuccess) {
+        if (summaryEl) {
+          summaryEl.textContent = `Thank you, ${parentName}. Your enquiry for ${classLevel} has been sent to our Admissions Office (st.josephpublicschoolbegusarai@gmail.com). Our team will contact you during office hours (09:00 AM – 04:00 PM, Mon–Sat), or reach us at +91 8404900550.`;
+        }
+        enquiryForm.classList.add('hidden');
+        enquirySuccess?.classList.remove('hidden');
+        enquirySuccess?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      } else {
+        const msg = result.message || 'Unable to submit right now. Please try again or call +91 8404900550 / +91 8404900553.';
+        if (enquiryError) {
+          enquiryError.textContent = msg;
+          enquiryError.classList.remove('hidden');
+        }
+      }
+    } catch {
+      if (enquiryError) {
+        enquiryError.textContent = 'Network error while sending enquiry. Please try again or call our office at +91 8404900550 / +91 8404900553.';
+        enquiryError.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Submit Admission Enquiry';
     }
-    enquiryForm.classList.add('hidden');
-    enquirySuccess?.classList.remove('hidden');
-    enquirySuccess?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   });
 
   document.getElementById('enquiry-reset-btn')?.addEventListener('click', () => {
     enquiryForm?.reset();
+    enquiryError?.classList.add('hidden');
     enquirySuccess?.classList.add('hidden');
     enquiryForm?.classList.remove('hidden');
   });
